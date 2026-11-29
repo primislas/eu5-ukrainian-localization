@@ -40,10 +40,14 @@ refinement_instructions_dir = skill_instructions_dir / "refinement"
 migrations_dir = project_dir / "migrations"
 key_lookup_file_path = migrations_dir / f"key_lookup-{os.getenv('MIGRATION_TO', 'default')}.yml"
 game_dir = translation_dir / "game"
+in_game_dir = game_dir / "in_game"
 main_menu_dir = game_dir / "main_menu"
 localization_dir = main_menu_dir / "localization"
 en_localization_dir = localization_dir / "english"
 ru_localization_dir = localization_dir / "russian"
+
+definition_file_path = in_game_dir / "map_data" / "definitions.txt"
+
 
 def get_localization_dir(language: Language = Language.ENGLISH) -> Path:
     if language == Language.UK_UA_MACHINE_TRANSLATION:

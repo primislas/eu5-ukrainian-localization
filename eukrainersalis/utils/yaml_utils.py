@@ -97,6 +97,9 @@ def localization_to_yaml(data: dict, indent: int = 1) -> str:
 
 def write_eu5_localization_yaml(data: dict, output_file_path: str | Path, indent: int = 1) -> int:
     dumped = localization_to_yaml(data, indent)
+    output_dir = Path(output_file_path).parent
+    if not os.path.exists(output_dir):
+        output_dir.mkdir(parents=True, exist_ok=True)
     with open(output_file_path, "w", encoding="utf-8-sig") as output_file_handle:
         return output_file_handle.write(dumped.strip())
 

@@ -1,6 +1,8 @@
 import json
 import re
 
+from eukrainersalis.utils.file_utils import definition_file_path
+
 
 def parse_clausewitz_to_dict(text):
     # Remove comments and tokenize
@@ -68,15 +70,9 @@ def parse_clausewitz_to_dict(text):
     return parsed
 
 
-# Example usage:
-raw_data = """
-finland_area = { not_eligible_for_dynamic_country_name = yes
-    sodra_osterbotten_province = { korsholm koppo pedersore storkyro karleby kaustby lappo vora }
-    finland_province = { abo nystad poytis sauvo }
-    nyland_province = { helsinge ekenas sjundea porvoo liljendal }
-    vederlax valkeasaari kyyrola beryozovskoye heinjoki jaskis pyhajarvi puruvesi saima 
-}
-"""
+def parse_definition():
+    definitions_txt = definition_file_path.read_text(encoding="utf-8-sig")
+    definitions = parse_clausewitz_to_dict(definitions_txt)
+    print(f"Loaded {len(definitions)} definitions")
 
-data_dict = parse_clausewitz_to_dict(raw_data)
-print(json.dumps(data_dict, indent=2))
+

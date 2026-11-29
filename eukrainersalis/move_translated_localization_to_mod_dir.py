@@ -54,6 +54,9 @@ def move_translated_localization_to_mod_dir() -> int:
             moved_file = mt_file
             if "jomini/in_game/localization/jomini/script_system/trigger_system" in moved_file:
                 continue
+            # now generated in modded files
+            if "location_names_" in moved_file:
+                continue
 
             relative_path = os.path.relpath(mt_file, source_dir_path)
             if relative_path.startswith("dlc/"):

@@ -4793,7 +4793,7 @@
  BUILDING_IS_SUBSIDIZE: "[COUNTRY.GetName] виплачу[COUNTRY.Custom('end_yeyut')] субсидії на $LOSS|2Y$[gold_i] золота."
  BUILDING_UI_HOSTILE_LOCATION: "@trigger_no![BUILDING.GetLocation.GetRank.GetNameWithNoTooltip|l] [BUILDING.GetLocation.GetName] знаходиться на землі, яка зараз [Concept('hostile', 'ворожа')|e] [BUILDING.GetOwner.Custom('longname_ua_DAT')], тому споруда не працює."
  BUILDING_FLAVOR_NAME: "[BUILDING.GetNameWithNoTooltip], [LOCATION.GetNameWithNoTooltip]"
- BUILDING_FLAVOR_NAME_LEVEL: "[BUILDING.GetNameWithNoTooltip] рівня $NUM|0Y$, [LOCATION.GetNameWithNoTooltip]"
+ BUILDING_FLAVOR_NAME_LEVEL: "[BUILDING.GetNameWithNoTooltip] рівня $NUM|0Y$ у [LOCATION.Custom('LOC_PREP')]"
  BUILDING_LABEL_COST: "Витрати на надходження ресурсів:"
  BUILDING_LABEL_INCOME: "Продається за:"
  NUMBER_BUILDINGS: "Кількість [Concept('buildings', 'споруд')|e]"
