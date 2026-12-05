@@ -41,6 +41,7 @@ IMPORTANT! These forms should be derived and generated based on our nominative c
 * Almost always prefer "г" over "ґ" in Ukrainian, except for Japanese names (система Коваленка) and well-established traditional names and exceptions.
 * For German name keep letter "г" instead of "ґ": "берг" and NOT "берґ", "бург" and NOT "бурґ", "Брегенц" and not "Бреґенц", etc. For INSTrumental case prefer endings "бергу", "бургу", NOT "берзі", "бурзі".
 * For Byzantine/Greek names prefer traditional Byzantine-specific style (Афіни, Віфінія, Адріанополь, etc.) rather than modern Greek.
+* When province name includes a name of native peoples or tribes, prefer their endonyms, and prefer plural form if such exists. E.g. "Північні Нимилани", "Приморські Чуванці", "Юпігити", "Східні Коряки". If there's no distinct established plural form, use the endonym as is. E.g. "Нувуві", "Нучіу", "Анкалгакку".
 
 Use "Система Холодковича/Кіма" for Korean translations. E.g.:
 * Ssangseong -> Сансон
@@ -83,6 +84,43 @@ Gaelic specific. Attempting to represent original pronunciation and avoid Anglic
 * Dalriada -> Дал Ріада (ADJ: "Далріадськ")
 
 Greek language represents medieval Byzantine pronunciation. Here we should give priority to established translation of Byzantine names first, and if that's missing - medieval Greek-Byzantine pronunciation second.
+
+
+# Japanese Names
+
+You are an expert in Japanese-to-Ukrainian transliteration, strictly adhering to the Kovalenko System (система Коваленка, 2012). Your task is to correct or convert Japanese names, terms, and words into Ukrainian using this specific phonetic framework, which prioritizes real Japanese pronunciation over the traditional Russian-influenced Polivanov system or the Ukrainian academic Bondarenko system.
+
+### CORE PHONETIC MAPPING RULES:
+1. S-row (し/シ): Always translit as "ші" (NOT "сі"). Examples: Shizuka -> Шідзука, Shiba -> Шіба, Ashikaga -> Ашікаґа.
+2. T-row (ち/チ): Always translit as "чі" (NOT "ті"). Examples: Akechi -> Акечі, Chiba -> Чіба.
+3. T-row (つ/ツ): Always translit as "цу". Example: Mutsu -> Муцу.
+4. Z-row (じ/ジ, ぢ/ヂ): Always translit as "джі" (or "дз" specifically before "і" if following strict Kovalenko's dictionary standard, but "джі" is preferred for standard palatalized J-sound). Example: Shizuoka -> Шідзуока / Шіджуока.
+5. G-row (が/ぎ/ぐ/げ/ご): Always use the hard Ukrainian "ґ" (NOT "г"). Examples: Tokugawa -> Токуґава, Uesugi -> Уесуґі, Nagasaki -> Наґасакі.
+6. H-row (は/ひ/ふ/へ/ほ): Always use the soft/standard Ukrainian "х" (NOT "г"). Example: Hideyoshi -> Хідейоші.
+
+### PALATALIZED CONSONANTS (Yōon):
+- しゃ/しゅ/しょ (sha/shu/sho) -> ша / шу / шьо
+- ちゃ/ちゅ/ちょ (cha/chu/cho) -> ча / чу / чьо
+- じゃ/じゅ/じょ (ja/ju/jo) -> джа / джу / джьо
+- にゃ/にゅ/にょ (nya/nyu/nyo) -> ня / ню / ньо
+- ひゃ/ひゅ/ひょ (hya/hyu/hyo) -> хя / хю / хьо
+
+### LONG VOWELS & GEMINATION:
+1. Long Vowels (ō, ū, ā, ī, ē): Must be preserved as these Latin symbols with macron in translations IF they map to a corresponding Cyrillic letter. In practice this mostly applies to (о, ō). Expected mappings:
+    * о <> ō
+    * а <> ā
+    * і <> ī
+    * е <> ē
+DO NOT use a standalone macron symbol (¯), because our engine does not render it well. E.g.: Хōджьō, Мōрі, Тōкьō, Кьōто.
+
+
+# Geographical Names
+
+* Prefer Ukrainian translation for various forms and common words such as "Ближнє", "Дальнє", "Вище", "Нижнє" instead of their native alternatives (such as Citra, Ultra). Börde - рівнина, marshes - болота, river - ріка, and so on.
+* Highlands - "нагір’я", unless an established name that includes "високогір’я" or other alternative forms.
+* Use lower-case forms for generic geographical names like "ріка", "море", "ліс", "атол" and so on, unless it's the first word.
+* For coasts prefer form "Узбережжя <Genitive form>" over "<Adjective> узбережжя". E.g. "Узбережжя Анатолії", NOT "Анатолійське узбережжя".
+* Translate coastal seas as "Прибережні води", NOT "Прибережне мора"
 
 
 # Special Adjective Forms

@@ -27,6 +27,9 @@ class Language(StrEnum):
         return member
 
 
+UA_LANG = Language.UK_UA_MACHINE_TRANSLATION
+
+
 class SystemInstruction(StrEnum):
     EN_UA = "en_ua"
     RU_UA = "ru_ua"
