@@ -4,7 +4,9 @@ from pathlib import Path, PurePosixPath
 
 from eukrainersalis.utils.file_utils import list_localization_files, translation_dir, mod_dir, \
     project_mod_dir
+from eukrainersalis.utils.locations.location_utils import LocationMgr
 from eukrainersalis.utils.log_utils import simple_logger as logger
+from eukrainersalis.utils.provinces.province_utils import get_ua_province_names_asset_file
 from eukrainersalis.utils.yaml_utils import load_eu5_yaml, write_eu5_localization_yaml
 
 
@@ -54,8 +56,13 @@ def move_translated_localization_to_mod_dir() -> int:
             moved_file = mt_file
             if "jomini/in_game/localization/jomini/script_system/trigger_system" in moved_file:
                 continue
+
             # now generated in modded files
             if "location_names_" in moved_file:
+                continue
+            if "province_names_l_" in moved_file:
+                continue
+            if "wasteland_names_l_" in moved_file:
                 continue
 
             relative_path = os.path.relpath(mt_file, source_dir_path)
@@ -120,10 +127,59 @@ def move_modded_files_to_mod_dir():
     return moved_file_count
 
 
+def move_geographical_names_to_mod_dir():
+    moved_file_count = 0
+
+    loc_mgr = LocationMgr()
+    mod_assets_dir = project_mod_dir / "main_menu" / "localization" / "russian" / "assets"
+    rel_path = os.path.relpath(mod_assets_dir, project_mod_dir)
+    to_dir = mod_dir / "main_menu" / "localization" / "russian"
+
+    wastelands_from = loc_mgr.get_ua_wasteland_location_names_file_path()
+    wastelands_to = to_dir / "wasteland_names_l_english.yml"
+    _move_localization_file(str(wastelands_from), wastelands_to, rel_path)
+    moved_file_count += 1
+
+    provinces_from = get_ua_province_names_asset_file().file_path
+    provinces_to = to_dir / "province_names_l_english.yml"
+    _move_localization_file(str(provinces_from), provinces_to, rel_path)
+    moved_file_count += 1
+
+    location_names_dir = mod_assets_dir / "location_names"
+    location_languages_dir = location_names_dir / "languages"
+    for root, dirs, files in os.walk(location_languages_dir):
+        for file in files:
+            if not file.endswith(".yml"):
+                continue
+
+            from_file = os.path.join(root, file)
+            rel_path = os.path.relpath(root, project_mod_dir)
+            to_dir = str(os.path.join(mod_dir, rel_path)).replace("/assets/", "/") #.replace("/languages", "")
+            to_file = os.path.join(to_dir, file)
+            _move_localization_file(from_file, to_file, rel_path)
+            moved_file_count += 1
+
+    location_regions_dir = location_names_dir / "regions"
+    for root, dirs, files in os.walk(location_regions_dir):
+        for file in files:
+            if not file.endswith(".yml"):
+                continue
+
+            from_file = os.path.join(root, file)
+            rel_path = os.path.relpath(root, project_mod_dir)
+            to_dir = str(os.path.join(mod_dir, rel_path)).replace("/assets/", "/") #.replace("/languages", "")
+            to_file = os.path.join(to_dir, file)
+            _move_localization_file(from_file, to_file, rel_path)
+            moved_file_count += 1
+
+    return moved_file_count
+
+
 def move_modded_localization_to_mod_dir():
     moved_file_count = 0
     moved_file_count += move_translated_localization_to_mod_dir()
     moved_file_count += move_modded_files_to_mod_dir()
+    moved_file_count += move_geographical_names_to_mod_dir()
     moved_file_count += move_gui_files_to_mod_dir()
 
     logger.info(f"Moved {moved_file_count} files")

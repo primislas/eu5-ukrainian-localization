@@ -120,7 +120,7 @@ DO NOT use a standalone macron symbol (¯), because our engine does not render i
 * Highlands - "нагір’я", unless an established name that includes "високогір’я" or other alternative forms.
 * Use lower-case forms for generic geographical names like "ріка", "море", "ліс", "атол" and so on, unless it's the first word.
 * For coasts prefer form "Узбережжя <Genitive form>" over "<Adjective> узбережжя". E.g. "Узбережжя Анатолії", NOT "Анатолійське узбережжя".
-* Translate coastal seas as "Прибережні води", NOT "Прибережне мора"
+* Translate coastal seas as "Прибережні води", NOT "Прибережне мора". E.g. "Прибережні води Токайдо" and NOT "Прибережне море Токайдо" or "Токайдське прибережне море".
 
 
 # Special Adjective Forms

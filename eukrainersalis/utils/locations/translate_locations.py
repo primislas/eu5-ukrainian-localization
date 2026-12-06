@@ -1,124 +1,12 @@
-import asyncio
-import dataclasses
 import json
 import os
 import re
-from pathlib import Path
-from typing import Tuple, Literal
 
-from eukrainersalis.clausewitz.parser import parse_clausewitz_to_dict
 from eukrainersalis.translators.gemini_translator import GeminiTranslator, YAMLTranslatorEncoder
-from eukrainersalis.utils.file_utils import project_mod_dir, en_localization_dir, \
-    definition_file_path
+from eukrainersalis.utils.locations.location_utils import LocationMgr
 from eukrainersalis.utils.log_utils import logger
-from eukrainersalis.utils.refinement_utils import get_skill_file
 from eukrainersalis.utils.translation_utils import Language, LocFile, split_into_batches
 from eukrainersalis.utils.translators.translator_utils import translate_to_file
-
-
-LOC_KEY_REGEX = r"(?P<loc_key>[a-zA-Z0-9_]+)\.(?P<language>[a-zA-Z_]+_(?:language|dialect))?(?P<suffix>_(ADJ|(?:UA_(?:GEN|ACC|DAT|INST|PREP)_LOC)))?"
-LOC_KEY_PATTERN = re.compile(LOC_KEY_REGEX)
-
-
-@dataclasses.dataclass
-class LocationMgr:
-    def __init__(self, translation_dir: Path | None = None):
-        self._translation_dir: Path = translation_dir or project_mod_dir / "main_menu" / "localization" / "russian" / "assets" / "location_names"
-        self._translated_name_file_path: Path = self._translation_dir / "ua_location_names_l_russian_uk_ua_machine_translation.yml"
-        self._translated_case_file_path: Path = self._translation_dir / "ua_location_name_cases_l_russian_uk_ua_machine_translation.yml"
-        self._en_location_names_dir: Path = en_localization_dir / "location_names"
-        self._ua_location_name_asset_regions_dir = self._translation_dir / "regions"
-        self._ua_location_name_asset_languages_dir = self._translation_dir / "languages"
-
-        self._case_suffixes = [f"_UA_{suffix}_LOC" for suffix in ["GEN", "DAT", "ACC", "INST", "PREP"]]
-        generated_suffixes = list(self._case_suffixes)
-        generated_suffixes.insert(0, "_ADJ")
-        self._generated_suffixes = generated_suffixes
-        all_suffixes = list(self._generated_suffixes)
-        all_suffixes.insert(0, "")
-        self._all_suffixes = all_suffixes
-
-        self._definitions = {}
-
-    @property
-    def translation_dir(self):
-        return self._translation_dir
-
-    @property
-    def generated_suffixes(self) -> list[str]:
-        return self._generated_suffixes
-
-    @property
-    def case_suffixes(self) -> list[str]:
-        return self._case_suffixes
-
-    def get_location_definitions(self) -> dict[str, dict]:
-        if not self._definitions:
-            definitions_txt = definition_file_path.read_text(encoding="utf-8-sig")
-            self._definitions = parse_clausewitz_to_dict(definitions_txt)
-        return self._definitions
-
-    @staticmethod
-    def get_geography_translation_instructions():
-        return get_skill_file("location_names").read_text()
-
-    @staticmethod
-    def get_native_geography_translation_instructions():
-        return get_skill_file("location_names_native").read_text()
-
-    @staticmethod
-    def get_en_location_names_file_path() -> Path:
-        return en_localization_dir / "location_names" / "location_names_l_english.yml"
-
-    @staticmethod
-    def get_en_location_names_loc_file() -> LocFile:
-        return LocFile(LocationMgr.get_en_location_names_file_path())
-
-    def get_full_ua_location_names_file_path(self) -> Path:
-        return self._translated_name_file_path
-
-    def get_full_ua_location_names_loc_file(self) -> LocFile:
-        return LocFile(self.get_full_ua_location_names_file_path())
-
-    def get_full_ua_location_name_cases_file_path(self) -> Path:
-        return self._translated_case_file_path
-
-    def get_full_ua_location_name_cases_loc_file(self) -> LocFile:
-        return LocFile(self.get_full_ua_location_name_cases_file_path())
-
-    def get_ua_native_location_name_loc_files(self) -> list[LocFile]:
-        native_name_files = []
-        for root, dirs, files in os.walk(self._translation_dir / "languages"):
-            for loc_file in files:
-                if loc_file.startswith("location_names") and not loc_file.startswith("location_names_l_"):
-                    native_name_files.append(LocFile(os.path.join(root, loc_file)))
-        return native_name_files
-
-    @staticmethod
-    def get_en_ua_case_files() -> Tuple[LocFile, LocFile, LocFile]:
-        return LocationMgr.get_en_location_names_loc_file(), LocationMgr.get_full_ua_location_names_loc_file(), LocationMgr.get_full_ua_location_name_cases_loc_file()
-
-    def get_region_loc_file(self, region: str, file_type: Literal["names", "cases"], language: Language = Language.UK_UA_MACHINE_TRANSLATION) -> LocFile:
-        fname = f"ua_location_names_{region}"
-        if file_type == "cases":
-            fname += "_cases"
-        fname = f"{fname}_{language.file_suffix}.yml"
-        region_fpath = self._translation_dir / "location_names" / fname
-        return LocFile(region_fpath, language=language)
-
-    def get_ua_region_asset_files(self) -> list[LocFile]:
-        region_name_files = []
-        for root, dirs, files in os.walk(self._ua_location_name_asset_regions_dir):
-            for loc_file in files:
-                region_name_files.append(LocFile(os.path.join(root, loc_file)))
-        return region_name_files
-
-    def get_en_location_name_files(self) -> list[LocFile]:
-        native_name_files = []
-        for root, dirs, files in os.walk(en_localization_dir):
-            for loc_file in files:
-                native_name_files.append(LocFile(os.path.join(root, loc_file)))
-        return native_name_files
 
 
 async def translate_location_names():
@@ -221,60 +109,6 @@ def reorder_translated_files():
     output_file.save()
     output_cases_file.set_localization(reordered_cases)
     output_cases_file.save()
-
-
-def split_locations_by_region():
-    loc_mgr = LocationMgr()
-    ua_names_loc = loc_mgr.get_full_ua_location_names_loc_file().load()
-    ua_cases_loc = loc_mgr.get_full_ua_location_name_cases_loc_file().load()
-    definitions = loc_mgr.get_location_definitions()
-
-    lang = Language.UK_UA_MACHINE_TRANSLATION
-    for continent, subcontinents in definitions.items():
-        for subcontinent, regions in subcontinents.items():
-            for region, areas in regions.items():
-                if not isinstance(areas, dict):
-                    logger.debug(f"Skipping non-dict areas for {subcontinent}.{region}={areas}")
-                    continue
-
-                region_names_loc = loc_mgr.get_region_loc_file(region, "names", lang)
-                region_cases_loc = loc_mgr.get_region_loc_file(region, "cases", lang)
-
-                total_locations = 0
-                for area, provinces in areas.items():
-                    if not isinstance(provinces, dict):
-                        logger.debug(f"Skipping non-dict provinces for {region}.{area}={provinces}")
-                        continue
-
-                    for province, locations in provinces.items():
-                        if not isinstance(locations, list):
-                            logger.debug(f"Skipping non-list locations for {area}.{province}={locations}")
-                            continue
-
-                        for location in locations:
-                            ua_location_name = ua_names_loc.get_loc_value(location)
-                            if ua_location_name is None:
-                                logger.warning(f"Missing location name translation for {location}")
-                                continue
-
-                            region_names_loc.set_loc_value(location, ua_location_name)
-                            total_locations += 1
-                            adj_key = location + "_ADJ"
-                            if ua_cases_loc.contains_loc_key(adj_key):
-                                region_names_loc.set_loc_value(adj_key, ua_cases_loc.get_loc_value(adj_key))
-                            else:
-                                logger.warning(f"Missing location adjective translation for {location}")
-
-                            for suffix in loc_mgr.case_suffixes:
-                                case_key = location + suffix
-                                if ua_cases_loc.contains_loc_key(case_key):
-                                    region_cases_loc.set_loc_value(case_key, ua_cases_loc.get_loc_value(case_key))
-                                else:
-                                    logger.warning(f"Missing location case translation for {case_key}")
-
-                region_names_loc.save()
-                region_cases_loc.save()
-                logger.info(f"Identified {total_locations} locations in region {region}")
 
 
 async def translate_native_speaker_names():
@@ -430,6 +264,5 @@ if __name__ == "__main__":
     # asyncio.run(translate_location_names())
     # reorder_translated_files()
     # validate_translations()
-    # split_locations_by_region()
     # asyncio.run(translate_native_speaker_names())
     generate_proper_grammatical_cases()
