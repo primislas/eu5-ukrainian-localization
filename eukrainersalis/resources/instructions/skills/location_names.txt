@@ -146,22 +146,22 @@ Some examples of masculine names in Ukrainian are: Чжоу, Вей, Суй. The
 
 Input:
 
-`  SCO: "Київ"
-  GER: "Венеція"`
+`  kyiv: "Kyiv"
+  florence: "Florence"`
 
 Expected Output:
 
-`  SCO: "Київ"
-  SCO_ADJ: "Київськ"
-  SCO_UA_GEN_LOC: "Києва"
-  SCO_UA_DAT_LOC: "Києву"
-  SCO_UA_ACC_LOC: "Київ"
-  SCO_UA_INST_LOC: "Києвом"
-  SCO_UA_PREP_LOC: "Києві"
-  GER: "Флоренція"
-  GER_ADJ: "Флорентійськ"
-  GER_UA_GEN_LOC: "Флоренції"
-  GER_UA_DAT_LOC: "Флоренції"
-  GER_UA_ACC_LOC: "Флоренцію"
-  GER_UA_INST_LOC: "Флоренцією"
-  GER_UA_PREP_LOC: "Флоренції"`
+`  kyiv: "Київ"
+  kyiv_ADJ: "Київськ"
+  kyiv_UA_GEN_LOC: "Києва"
+  kyiv_UA_DAT_LOC: "Києву"
+  kyiv_UA_ACC_LOC: "Київ"
+  kyiv_UA_INST_LOC: "Києвом"
+  kyiv_UA_PREP_LOC: "Києві"
+  florence: "Флоренція"
+  florence_ADJ: "Флорентійськ"
+  florence_UA_GEN_LOC: "Флоренції"
+  florence_UA_DAT_LOC: "Флоренції"
+  florence_UA_ACC_LOC: "Флоренцію"
+  florence_UA_INST_LOC: "Флоренцією"
+  florence_UA_PREP_LOC: "Флоренції"`

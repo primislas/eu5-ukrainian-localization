@@ -1,9 +1,8 @@
 import json
 import os
-import re
 
 from eukrainersalis.translators.gemini_translator import GeminiTranslator, YAMLTranslatorEncoder
-from eukrainersalis.utils.locations.location_utils import LocationMgr
+from eukrainersalis.utils.locations.location_utils import LocationMgr, LOC_KEY_PATTERN
 from eukrainersalis.utils.log_utils import logger
 from eukrainersalis.utils.translation_utils import Language, LocFile, split_into_batches
 from eukrainersalis.utils.translators.translator_utils import translate_to_file
