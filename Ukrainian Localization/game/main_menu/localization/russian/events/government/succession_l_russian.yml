@@ -31,7 +31,7 @@
  succession.5.title.new_ruler_son: "[new_ruler_son.GetNameWithNoTooltip] восходит на трон"
  succession.5.title.new_ruler_regent: "[new_ruler_regent.GetNameWithNoTooltip] узурпирует трон"
  succession.5.title.no_ruler: "[ROOT.GetCountry.GetNameWithNoTooltip] и переход власти"
- succession.5.desc.new_ruler_son: "[new_ruler_son.GetName], [Select_CString(new_ruler_son.IsFemale, 'которой', 'которому')] [old_ruler.GetName] приходится [Select_CString(old_ruler.IsFemale, 'матерью', 'отцом')], наконец [Select_CString(new_ruler_son.IsFemale, 'достигла, 'достиг')] зрелости и [Select_CString(new_ruler_son.IsFemale, 'получила', 'получил')] право взойти на трон #ONCLICK:COUNTRY,[ROOT.GetCountry.Custom('CL_tt')] #TOOLTIP:COUNTRY,[ROOT.GetCountry.Custom('CL_tt')],X [ROOT.GetCountry.Custom('CL_GEN')|L]#!#!. [Select_CString(new_ruler_son.IsFemale, 'Она начала', 'Он начал')] своё правление с расправы над соперниками и консолидации власти в городе [ROOT.GetCountry.GetCapital.GetName]."
+ succession.5.desc.new_ruler_son: "Наконец-то [new_ruler_son.GetName], [new_ruler_son.GetDaughterSon] [old_ruler.GetName], достиг(ла) совершеннолетия и может взойти на престол [ROOT.GetCountry.GetName]. Первым делом по восшествии на трон [new_ruler_son.GetHerHis] будут устранены все угрозы притязаниям [new_ruler_son.GetHerHis] на престол, пока [new_ruler_son.GetHerHis] величество укрепляет власть в [ROOT.GetCountry.GetCapital.GetName]."
  succession.5.desc.new_ruler_regent: "$succession.4.desc.default$\n\nНеожиданную помощь нам оказали [ROOT.GetCountry.GetGovernment.GetEstateName('nobles_estate')|l]: именно из их рядов [Select_CString(new_ruler_regent.IsFemale, 'вышла', 'вышел')] [new_ruler_regent.GetName] — [Select_CString(new_ruler_regent.IsFemale, 'представительница', 'представитель')] династии [new_ruler_regent.GetDynasty.GetName], самый влиятельный и могущественный человек во всём этом сословии, умеющий держать недовольных в узде и способный предотвратить распад страны."
  succession.5.desc.no_ruler: "$succession.4.desc.default$"
  succession.5.a: "[new_ruler_son.GetDynasty.GetNameWithNoTooltip] одержит верх!"
@@ -65,3 +65,4 @@
  joint_ruling.101.a: "Мы избежим бессмысленного кровопролития."
  joint_ruling.101.b: "Пусть творит что хочет. Мы дадим ему отпор."
  joint_ruling.101.c: "[ROOT.GetCountry.GetGovernment.GetRulerTitle] не потерпит, чтобы кто-то угрожал стране войной, даже если это близкий родственник. Схватить его!"
+ succession.1.desc.c_single: "$succession_desc_key$\n\nНо волею судьбы единственный оставшийся сын [old_ruler.GetName] слишком молод и не способен править"

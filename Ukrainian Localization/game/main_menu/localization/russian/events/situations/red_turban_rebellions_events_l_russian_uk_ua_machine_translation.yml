@@ -56,6 +56,7 @@
  red_turban_rebellions.21.a: "Ми розтрощимо їх!"
  noble_enemies_to_the_mandate: "Еліта проти престолу"
  red_turban_rebellions.21.b: "Можливо, вони заспокояться, якщо ми дамо їм привілеї."
+ red_turban_rebellions.21.c: "The plotters no longer threaten us."
  red_turban_rebellions.22.title: "[target_character.GetNameWithNoTooltip] користується підтримкою"
  red_turban_rebellions.22.desc: "[from_country.GetName] більше нам не указ. [target_country.GetLongName] — це незалежна країна, якою править [target_character.GetName]. Багато хто щиро підтримує [Select_CString(target_character.IsFemale,'її', 'його')] правління та поклялися битися на боці #TOOLTIP:SITUATION,red_turban_rebellions,X #L повстання «Червоних пов'язок»#!#!."
  red_turban_rebellions.22.a: "Тільки разом ми вистоїмо в боротьбі з ворогом."

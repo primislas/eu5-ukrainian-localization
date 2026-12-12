@@ -8365,27 +8365,71 @@ window = {
 							}
 
 							hbox = {
-								datamodel = "[GameLobbyDLCView.GetRelatedCountries]"
+								datamodel = "[GameLobbyDLCView.GetRelatedTags]"
 								item = {
 									container = {
-										country_flag_mid = {
-											parentanchor = hcenter
-											visible = "[Country.Exists]"
+										container = {
+											visible = "[DLCRelatedTagItem.HasRelatedCountry]"
 
-											blockoverride "click_action" {
-												visible = "[IsLobbyOpen]"
-												title = "LOBBYVIEW_SELECT_COUNTRY"
-												on_action = "[SetLobbyCountry(Country.Self)]"
+											country_flag_mid = {
+												parentanchor = hcenter
+												datacontext = "[DLCRelatedTagItem.GetRelatedCountry]"
+
+												blockoverride "click_action" {
+													visible = "[IsLobbyOpen]"
+													title = "LOBBYVIEW_SELECT_COUNTRY"
+													on_action = "[SetLobbyCountry(Country.Self)]"
+												}
 											}
 										}
 
-										country_flag_mid = {
-											parentanchor = hcenter
-											visible = "[Not(Country.Exists)]"
+										container = {
+											visible = "[And(Not(DLCRelatedTagItem.HasRelatedCountry), DLCRelatedTagItem.HasRelatedFormableCountry)]"
 
-											blockoverride "tooltip" {
-												tagtooltip_enabled = yes
-												tooltip = "[Country.GetName]"
+											country_flag = {
+												size = { 72 48 }
+												parentanchor = hcenter
+												datacontext = "[DLCRelatedTagItem.GetRelatedFormableCountry]"
+
+												blockoverride "tooltip" {
+													tagtooltip_enabled = yes
+													tooltip = "[FormableCountry.GetName]"
+												}
+
+												blockoverride "contextmenu" {
+													contextmenu_enabled = no
+												}
+
+												blockoverride "flag" {
+													datacontext = "[FormableCountry.GetOrCreateCoatOfArms(Player.Self)]"
+													texture = "[CoatOfArmsWrapper.GetTexture('(int32)144','(int32)96')]"
+													frame = "[CoatOfArmsWrapper.GetFrame('(int32)144','(int32)96')]"
+													framesize = "[CoatOfArmsWrapper.GetFrameSizeOrFallback('(int32)144','(int32)96','(float)0.5')]"
+													texture_density = 2
+												}
+
+												blockoverride "flag_frame_texture" {
+													texture = "gfx/interface/component_decoration/flag_frames/frame_2.dds"
+												}
+
+												blockoverride "click" {}
+												blockoverride "double_click" {}
+												blockoverride "rightclick" {}
+												blockoverride "hover" {}
+											}
+										}
+
+										container = {
+											visible = "[And(Not(DLCRelatedTagItem.HasRelatedCountry), Not(DLCRelatedTagItem.HasRelatedFormableCountry))]"
+
+											country_flag_mid = {
+												parentanchor = hcenter
+												datacontext = "[DLCRelatedTagItem.GetRelatedCountry]"
+
+												blockoverride "tooltip" {
+													tagtooltip_enabled = yes
+													tooltip = "[Country.GetName]"
+												}
 											}
 										}
 									}

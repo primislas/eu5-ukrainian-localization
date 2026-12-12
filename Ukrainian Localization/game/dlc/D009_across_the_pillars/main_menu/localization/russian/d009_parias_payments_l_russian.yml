@@ -49,3 +49,5 @@
  diplomatic_status_receiving_parias_payments_name: "Выплата дани за защиту"
  diplomatic_status_receiving_parias_payments_tooltip: "#T Выплата дани за защиту#!\nЭта держава выплачивает #TOOLTIP:SCRIPTED_RELATION_TYPE,parias_payments,X #L дань за защиту#!#! следующим [Concept('countries', 'державам')|e]."
  receiving_parias_payments_list_who_tt: "Страна $WHO$ выплачивает дань за защиту державам $LIST$."
+ parias_payments_gold_to_first_to_unknown: "$EFFECT_LIST_BULLET$Данник будет ежемесячно выплачивать сумму, равную 25% своих ежемесячных [trade_income|e]."
+ PARIAS_PAYMENTS_TRADE_INCOME_SHARE: "25% ежемесячных доходов от торговли"

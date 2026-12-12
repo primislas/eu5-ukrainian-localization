@@ -127,7 +127,7 @@
  flavor_mor.26.a.entry: "Этот человек приведёт нас к процветанию."
  flavor_mor.26.b: "Этим львам мы вверим будущее нашего народа."
  flavor_mor.27.title: "Отважная оборона Туниса"
- flavor_mor.27.entry: "Отважная оборона Туниса"
+ flavor_mor.27.entry: "Справедливая оборона $TUN$"
  flavor_mor.27.desc: "Когда наш дражайший правитель [ruler_scope.GetName] и принцесса [GetCharacter('tun_fatimah').GetName] из рода #TOOLTIP:DYNASTY,$hafsid_dynasty_tt$,X #L Хафсидов#!#! сочетались браком, две династии заключили союз.\n\nНевзирая на это, в 1335 году держава [GetCountry('TLE').GetLongName] осмелилась подло напасть на наших #L [GetCountry('TUN').GetAdjective|l]их#! союзников. Наши доблестные солдаты вступили в бой и напали на [GetCountry('TLE').Custom('CL_ACC')] с запада. Вынудив вражеские войска отступить, они осадили их столицу — город [tle_capital_scope.GetName].\n\nСпустя два года осада на время прекратилась, пока [ruler_scope.GetNameWithNoTooltip] [Select_CString(ruler_scope.IsFemale,'подавляла', 'подавлял')] мятеж, устроенный [Select_CString(ruler_scope.IsFemale,'её', 'его')] непокорным братом.\n\nТеперь настало время вернуться на фронт и покончить с [GetCountry('TLE').Custom('CL_INST')]."
  flavor_mor.27.a: "К оружию!"
  flavor_mor.27.b: "Мы должны сдержать клятву, данную [GetCountry('TUN').Custom('CL_DAT')], чего бы это ни стоило."
@@ -228,3 +228,4 @@
  flavor_mor.1201.desc: "[target_character.GetName] из #ONCLICK:COUNTRY,[prev_country.Custom('CL_tt')] #TOOLTIP:COUNTRY,[prev_country.Custom('CL_tt')],X [prev_country.Custom('CL_GEN')|L]#!#! предлагает нам заключить союз, чтобы вернуть себе #TOOLTIP:LOCATION,cordoba,X #L Кордову#!#! и другие #TOOLTIP:RELIGIONGROUP,muslim,X #L исламские#!#! районы на юге #TOOLTIP:REGION,iberia_region,X #L Иберии#!#!."
  flavor_mor.1201.a: "Мы присоединимся к их походу."
  flavor_mor.1201.b: "Можно ли им вообще доверять?"
+ mor_granada_loses_strait_protection_tt: "[locations|e] [target_country.GetName] больше не будут получать выгоду от $STATIC_MODIFIER_NAME_contested_in_the_battle_for_the_strait$ [modifier|e]"

@@ -1377,6 +1377,7 @@ Types HUD_TopbarTypes
 							}
 
 							vbox = {
+								using = layoutpolicy_expanding
 								margin_left = 3
 								margin_right = 6
 

@@ -1840,6 +1840,8 @@
  game_concept_attrition_desc: "Виснаження настає на початку кожного місяця: [Concept('regiments', 'полки')|e] втрачають людей, [Concept('ships', 'кораблі')|e] ушкоджуються. Деякі види виснаження є [Concept('non_avoidable_attrition', 'неминучими')|e]. Основні причини виснаження:\n$BULLET_WITH_TAB$Відсутність [Concept('food', 'їжі')|e] у [Concept('army', 'війську')|e]\n$BULLET_WITH_TAB$[Concept('unit_weight', 'Вага підрозділу')|e] більша, ніж [Concept('supply_limit', 'межа постачання')|e] в [Concept('location', 'місцевості')|e]\n$BULLET_WITH_TAB$[Concept('winter', 'Зима')|e], [Concept('topography', 'рельєф')|e], [Concept('vegetation', 'рослинність')|e] та [Concept('climate', 'клімат')|e]"
  game_concept_supply_limit: "Межа постачання"
  game_concept_supply_limit_desc: "Це максимальний [Concept('unit_weight', 'розмір загону')|e], який підтримується [Concept('location', 'місцевістю')|e] без додаткового [Concept('food_consumption', 'споживання їжі')|e] [Concept('army', 'військом')|e]."
+ game_concept_supply_weight: "Unit Weight"
+ game_concept_supply_weight_desc: "$game_concept_unit_weight_desc$"
  game_concept_unit_weight: "Розмір загону"
  game_concept_unit_weight_desc: "Це накопичуване значення залежить від поточної [Concept('strength', 'чисельності')|e] [Concept('regiment', 'полку')|e] та [Concept('unit_type', 'типу військ')|e].\nПри підрахунку [Concept('attrition', 'виснаження')|e] вага безпосередньо порівнюється з [Concept('supply_limit', 'межею постачання')|e] в поточній [Concept('location', 'місцевості')|e]."
  game_concept_loot: "Грабунок"

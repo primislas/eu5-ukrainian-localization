@@ -1,9 +1,9 @@
 ﻿l_english:
  PERFORM_petition_for_the_bula_de_cruzada_ACTION_TITLE: "Bula de Cruzada Granted"
- PERFORM_petition_for_the_bula_de_cruzada_ACTION_SETUP: "When an Iberian crown obtains the Bula de Cruzada, keeping its own [catholic|e] tithe."
+ PERFORM_petition_for_the_bula_de_cruzada_ACTION_SETUP: "When an Iberian crown obtains the Bula de Cruzada, keeping its own [ShowReligionAdjective('catholic')] [tithe|e]."
  PERFORM_petition_for_the_bula_de_cruzada_ACTION_HEADER: "$MESSENGER$"
  PERFORM_petition_for_the_bula_de_cruzada_ACTION_EFFECTS: "$EFFECT$"
- PERFORM_petition_for_the_bula_de_cruzada_ACTION_LOG: "[SCOPE.sCountry('actor').GetName] have obtained the Bula de Cruzada, diverting their [catholic|e] tithe to the crown."
+ PERFORM_petition_for_the_bula_de_cruzada_ACTION_LOG: "[SCOPE.sCountry('actor').GetName] have obtained the Bula de Cruzada, diverting their [ShowReligionAdjective('catholic')] [tithe|e] to the crown."
  PERFORM_petition_for_the_bula_de_cruzada_ACTION_BTN1: "OK"
  PERFORM_petition_for_the_bula_de_cruzada_ACTION_BTN2: "OK"
  PERFORM_petition_for_the_bula_de_cruzada_ACTION_BTN3: "$common_string_go_to$"

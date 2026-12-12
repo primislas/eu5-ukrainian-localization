@@ -28,3 +28,4 @@
  flavor_iberian_union.7.a: "Это оскорбление не останется без ответа."
  iu_marriage_may_form_union_tt: "Это может привести к образованию [Concept('union', 'унии')|e]."
  iu_spurned_will_be_displeased_tt: "Род [iu_spurned.GetName] может плохо отнестись к тому, что для этого брака выбрали не их."
+ iu_wedding_declined_cooldown_tt: "Некоторое время мы не будем искать подобный брачный союз"

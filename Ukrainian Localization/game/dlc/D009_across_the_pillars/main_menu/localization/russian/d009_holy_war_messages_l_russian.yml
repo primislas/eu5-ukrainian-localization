@@ -1,9 +1,9 @@
 ﻿l_russian:
  PERFORM_petition_for_the_bula_de_cruzada_ACTION_TITLE: "Булла о крестовом походе получена"
- PERFORM_petition_for_the_bula_de_cruzada_ACTION_SETUP: "Когда иберийская корона получает буллу о крестовом походе, оставляя себе [Concept('catholic', 'католическую')|e] десятину."
+ PERFORM_petition_for_the_bula_de_cruzada_ACTION_SETUP: "Когда иберийская корона получает буллу о крестовом походе, она сохраняет собственную [ShowReligionAdjective('catholic')] [tithe|e]."
  PERFORM_petition_for_the_bula_de_cruzada_ACTION_HEADER: "$MESSENGER$"
  PERFORM_petition_for_the_bula_de_cruzada_ACTION_EFFECTS: "$EFFECT$"
- PERFORM_petition_for_the_bula_de_cruzada_ACTION_LOG: "[SCOPE.sCountry('actor').GetName] получил[SCOPE.sCountry('actor').Custom('end_fem')] буллу о крестовом походе, что позволило передать [Concept('catholic', 'католическую')|e] десятину в распоряжение короны."
+ PERFORM_petition_for_the_bula_de_cruzada_ACTION_LOG: "[SCOPE.sCountry('actor').GetName] получили буллу о крестовом походе, направив [ShowReligionAdjective('catholic')] [tithe|e] в пользу короны."
  PERFORM_petition_for_the_bula_de_cruzada_ACTION_BTN1: "OK"
  PERFORM_petition_for_the_bula_de_cruzada_ACTION_BTN2: "OK"
  PERFORM_petition_for_the_bula_de_cruzada_ACTION_BTN3: "$common_string_go_to$"

@@ -236,3 +236,5 @@
  RECOVER_DEFAULTED_DEBT_WAR_NAME: "Война за невыплаченный долг #ONCLICK:COUNTRY,[SCOPE.sCountry('defender').Custom('CL_tt')] #TOOLTIP:COUNTRY,[SCOPE.sCountry('defender').Custom('CL_tt')],X [SCOPE.sCountry('defender').Custom('CL_GEN')|L]#!#!"
  JURCHEN_UNIFICATION_WAR_NAME: "Война за чжурчжэньское объединение"
  cb_secure_italy_PROV: "«$cb_secure_italy$»: цель — [PROVINCE.GetName]"
+ cb_tariff_dispute: "Таможенный спор"
+ cb_tariff_dispute_desc: "Их [tariffs|e] обескровливают наших торговцев. Мы добьёмся того, чтобы наши товары свободно проходили через их [markets|e]."

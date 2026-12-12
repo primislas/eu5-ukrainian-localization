@@ -22,7 +22,7 @@ character_address = {
 
 		trigger = {
 			has_variable = is_patriarch
-			var:is_patriarch = {
+			var:is_patriarch ?= {
 				var:seat ?= {
 					is_location_holy_site_for = prev.var:religion
 				}

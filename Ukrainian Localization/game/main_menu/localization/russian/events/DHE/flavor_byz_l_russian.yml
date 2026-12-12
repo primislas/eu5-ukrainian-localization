@@ -423,7 +423,7 @@
  flavor_byz.65.a.entry: "Он будет нашим #italic месазоном#!!"
  flavor_byz.65.b: "Пусть переводит латинские книги на [ROOT.GetCountry.GetCourtLanguage.GetNameWithNoTooltip|l]ий!"
  flavor_byz.65.b.entry: "Пусть переводит латинские книги на наш придворный язык!"
- byz_target_character_is_free_to_promote: "Если [target_character.GetName] станет [Concept('head_of_the_cabinet', 'главой совета')|e], [target_character.GetHerHis] повышение не будет стоить вам [legitimacy_i|e][Concept('legitimacy', 'легитимности')|e]"
+ byz_target_character_is_free_to_promote: "[target_character.GetName] будет повышен до [head_of_the_cabinet|e] без затрат [political_influence_i|e][political_influence|e]"
  flavor_byz.66.title: "Пасха святого Димитрия"
  flavor_byz.66.entry: "$flavor_byz.66.title$"
  flavor_byz.66.desc: "#TOOLTIP:POPTYPE,burghers,X #L Горожане#!#! [target_location.Custom('LR_GEN')|l] [target_location.GetName] начинают готовиться к ежегодной ярмарке, посвящённой святому Димитрию. Это традиционное празднество не только привлекает множество местных жителей и иноземных гостей, но также служит наглядной демонстрацией #L [ROOT.GetCountry.GetAdjective|l]ого#! благочестия. Мы можем внести свой вклад в организацию праздника, сделав так, чтобы нынешние торжества запомнились на века."

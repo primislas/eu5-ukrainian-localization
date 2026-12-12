@@ -72,6 +72,8 @@
  peace_humiliate_desc: "Через війну ми доведемо свою перевагу над суперниками та змусимо їх підписати принизливий мирний договір, який закріпить наше панування на довгі роки вперед."
  peace_humiliate_entry: "Приниження @[TARGET_COUNTRY.GetFlag]!#ONCLICK:COUNTRY,[TARGET_COUNTRY.GetID] #TOOLTIP:COUNTRY,[TARGET_COUNTRY.GetID],X [TARGET_COUNTRY.Custom('CL_GEN')|L]#!#!"
  peace_humiliate_entry_short: "Приниження @[TARGET_COUNTRY.GetFlag]! [TARGET_COUNTRY.Custom('CL_GEN')]"
+ peace_humiliate_gain_political_influence_tt: "gain [political_influence|e] based on relative economic strength"
+ peace_humiliate_lose_political_influence_tt: "lose [political_influence|e] based on relative economic strength"
  claim_french_throne: "Унія з владою [GetCountry('FRA').Custom('CL_GEN')]"
  claim_french_throne_entry: "Претензія на [GetCountry('FRA').GetAdjectiveWithNoTooltip|l]ий престол"
  claim_french_throne_entry_short: "$claim_french_throne_entry$"

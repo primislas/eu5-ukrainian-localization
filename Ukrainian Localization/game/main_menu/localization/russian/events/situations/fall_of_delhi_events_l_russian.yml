@@ -110,4 +110,5 @@
  delhi_situation.22.a: "Придётся уступить их требованиям."
  delhi_situation.22.b: "Перекупить их сторонников."
  delhi_situation.22.c: "Это ниже нашего достоинства."
+ delhi_situation.22.d: "Мятеж больше не угрожает нам."
  every_supporting_pop_gains_25_satisfaction: "Каждая [Concept('pop', 'группа населения')|e], поддерживающая группировку «[target_rebel.GetNameWithNoTooltip]», получит [ShowNamedValue('pop_satisfaction_extreme_bonus')|+=2%] к [Concept('pop_satisfaction', 'довольству')|e]. Это может положить конец [Concept('rebellion', 'мятежу')|e] (зависит от [Concept('modifier', 'модификатора')|e] «[ShowModifierTypeName('pop_leave_rebels_threshold')]»)."

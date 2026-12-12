@@ -932,17 +932,8 @@ lateralview = {
 									}
 		
 									tooltipwidget = {
-										container = {
-											container = {
-												visible = "[And(RoadBuilder.HasDestinationLocation, RoadDestinationItem.IsValid)]"
-												using = road_destination_entry_tooltip
-											}
-											container = {
-												visible = "[Or(Not(RoadBuilder.HasDestinationLocation), Not(RoadDestinationItem.IsValid))]"
-												BasicFunctionalTooltip = {}
-											}
-										}
-										
+										visible = "[And(RoadBuilder.HasDestinationLocation, RoadDestinationItem.IsValid)]"
+										using = road_destination_entry_tooltip
 									}
 								}
 							}

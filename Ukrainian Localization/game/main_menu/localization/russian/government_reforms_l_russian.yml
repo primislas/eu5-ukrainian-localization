@@ -22,7 +22,7 @@
  of_noble_bearing_desc: "Наши дворяне во всём превосходят правителей любых других стран. Пусть весь мир знает об их высочайшем происхождении!"
  national_assemblies: "Национальные собрания"
  national_assemblies_desc: "В каждом собрании участвуют представители субъектов всей нашей державы. В зависимости от формы правления оно может обладать всей полнотой власти или действовать только как законодательный орган."
- prussian_monarchy: "[GetCountry('PRU').GetAdjectiveWithNoTooltip]ая монархия"
+ prussian_monarchy: "$prussian$ монархия"
  prussian_monarchy_desc: "Это форма монархии, при которой наибольшее внимание уделяется административной эффективности, особенно в военных вопросах, когда возникает такая необходимость."
  unlock_militarize_country_cabinet_action_tt: "Открывает [Concept('cabinet_action', 'действие совета')|e] «[ShowCabinetActionName('militarize_country')]»"
  the_court_of_wards_and_liveries: "Палата феодальных сборов"

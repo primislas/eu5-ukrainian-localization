@@ -34,7 +34,7 @@
  promote_to_farari_desc: "Эти воины мандекалу проявили храбрость и решительность на поле боя. Пора признать их заслуги и включить их в элитные войска нашей державы!"
  promote_to_farari_cta: "Щёлкните, чтобы превратить #TOOLTIP:UNITTYPE,a_mandekalu_infantry,X #L пехотинцев#!#! и #TOOLTIP:UNITTYPE,a_mandekalu_cavalry,X #L всадников мандекалу#!#! в #TOOLTIP:UNITTYPE,a_farari_infantry,X #L пехотинцев#!#! и #TOOLTIP:UNITTYPE,a_farari_cavalry,X #L всадников фарари#!#! соответственно."
  promote_to_farari_ct: "#TOOLTIP:UNITTYPE,a_mandekalu_infantry,X #L Пехотинцы #!#! и #TOOLTIP:UNITTYPE,a_mandekalu_cavalry,X #L всадники мандекалу#!#! превратились в #TOOLTIP:UNITTYPE,a_farari_infantry,X #L пехотинцев#!#! и #TOOLTIP:UNITTYPE,a_farari_cavalry,X #L всадников фарари#!#!"
- promote_to_farari_tt: "У нас есть #Y 150#! ед. суммарного опыта мандекалу"
+ promote_to_farari_tt: "У нас есть [ROOT.GetUnit.GetCountry.MakeScope.GetVariable('mandekalu_exp').GetValue|Y0] из #Y 150#! «$mandekalu_exp$», требуемых"
  mandekalu_exp: "Суммарный опыт мандекалу"
  mandekalu_exp_gain_desc: "#italic Может получать #Y опыт#!, чтобы получить повышение до типа «[ShowUnitDefinitionName('a_farari_infantry')]» и «[ShowUnitDefinitionName('a_farari_cavalry')]» после изучения улучшения «[ShowAdvanceName('farari_corps_advance')]». #Y Опыт#! делится между всеми #Y мандекалу#!. Победы в сражениях приносят #G +15#! ед., а поражения #G +5#! ед. #Y опыта#! участвующим в них мандекалу.#!"
  absorb_pops: "Ассимиляция населения"
@@ -58,3 +58,4 @@
  hussite_tribunal: "Гуситский трибунал"
  hussite_tribunal_desc: "После перехода территории к нам командиры устроят череду полевых трибуналов, чтобы искоренить #TOOLTIP:RELIGION,$hussite_tt$,X #L гуситскую#!#! ересь, охватившую умы местных жителей. Всем подозреваемым в ереси будет предложено отречься от своих верований, иначе их накажут в назидание остальным. Раскаявшиеся смогут вернуться в #TOOLTIP:RELIGION,$catholic_tt$,X #L католичество#!#!, остальные же будут заключены в тюрьму или казнены. Да поможет [GetCountry('PAP').GetReligion.GetGodName] этим заблудшим душам!"
  controller_is_not_owner_tt: "Мы [Concept('controller', 'контролируем')|e] этот [Concept('location', 'район')|e], взятый в ходе [Concept('siege', 'осады')|e], но не [Concept('owner', 'владеем')|e] им"
+ promote_to_farari_no_exp_tt: "У нас пока нет $mandekalu_exp$, требуется #Y 150#!"

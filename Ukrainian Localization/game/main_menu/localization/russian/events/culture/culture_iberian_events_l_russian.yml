@@ -24,7 +24,7 @@
  iberian_culture.6.title: "Умелый творец-мудехар"
  iberian_culture.6.desc: "По [ROOT.GetCountry.Custom('rank_ua_DAT')|l] расходится слава об искусном творце-#TOOLTIP:RELIGIONGROUP,muslim,X #L мусульманине#!#! по имени [target_character.GetName]. Не остаётся в стороне и [ROOT.GetCountry.GetGovernment.GetCourtTitle|l]: придворные предлагают пригласить [Select_CString(target_character.IsFemale, 'её', 'его')] ко двору, дабы [Select_CString(target_character.IsFemale, 'её', 'его')] таланты служили нам, однако многие [ROOT.GetCountry.GetGovernment.GetEstateName('clergy_estate')|l] возражают против того, чтобы оказывать такую честь мудехару."
  iberian_culture.6.a: "Талант не зависит от веры."
- iberian_culture.6.b: "Таких почестей заслуживают только #TOOLTIP:RELIGIONGROUP,christian,X #L христиане#!#!."
+ iberian_culture.6.b: "Такие почести подобают [ShowReligionGroupAdjectiveWithNoTooltip('christian')|U] подданным."
  iberian_culture.7.title: "Спор на рынке"
  iberian_culture.7.desc: "В [target_location.Custom('LR_PREP')|l] [target_location.GetName] начались распри: #TOOLTIP:RELIGION,$sunni_tt$,X #L суннитские#!#! и #TOOLTIP:RELIGION,$catholic_tt$,X #L католические#!#! купцы обвиняют друг друга в том, что местные чиновники и гильдии несправедливо покровительствуют только одной стороне. Они просят, чтобы [ROOT.GetCountry.GetGovernment.GetEstateName('crown_estate')|l] вмешались и разрешили этот спор."
  iberian_culture.7.a: "Справедливость должна восторжествовать."

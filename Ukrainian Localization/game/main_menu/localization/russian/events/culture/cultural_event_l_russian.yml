@@ -58,3 +58,4 @@
  cultural_event.15.desc: "Усилиями [scope:unifying_country.Custom('longname_ua_GEN')] #L [scope:merged_group.GetName|l]ые#! народы сплотились и стали одним #L [scope:new_merged_culture.GetName|l]им#! народом. Сегодня мы принимаем их послов — те призывают нас позабыть о прежних различиях и пойти вместе с ними новым, уже #L [scope:new_merged_culture.GetName|l]им#! путём, чтобы нас объединяла одна судьба. Но отказаться от имени и наследия своих предков будет нелегко."
  cultural_event.15.a: "Мы станем частью #L [scope:new_merged_culture.GetName|l]ого#! народа."
  cultural_event.15.b: "Мы останемся верны себе."
+ cultural_event_15_assimilation_tt: "Часть наших [pops|e] из культур [merged_group.GetName] станет культурой [new_merged_culture.GetName]"

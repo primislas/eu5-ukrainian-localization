@@ -110,4 +110,5 @@
  delhi_situation.22.a: "Доведеться поступитися їхнім вимогам."
  delhi_situation.22.b: "Перекупити їхніх прихильників."
  delhi_situation.22.c: "Це нижче нашої гідності."
+ delhi_situation.22.d: "The rebellion no longer threatens us."
  every_supporting_pop_gains_25_satisfaction: "Кожна [Concept('pop', 'громада')|e], що підтримує змову «[target_rebel.GetNameWithNoTooltip]», отримає [ShowNamedValue('pop_satisfaction_extreme_bonus')|+=2%] до [Concept('pop_satisfaction', 'задоволення')|e]. Це може покласти край [Concept('rebellion', 'заколоту')|e] (залежить від [Concept('modifier', 'модифікатора')|e] «[ShowModifierTypeName('pop_leave_rebels_threshold')]»)."

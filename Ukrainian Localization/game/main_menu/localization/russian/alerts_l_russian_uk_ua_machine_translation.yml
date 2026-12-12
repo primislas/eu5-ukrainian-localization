@@ -121,6 +121,8 @@
  ALERT_CAN_POTENTIALLY_BE_TARGET_OF_IO_ENTRY: "Ми близькі до того, щоб стати ціллю об'єднання типу «[INTERNATIONAL_ORGANIZATION_TYPE.GetName]»."
  ALERT_TARGET_OF_CRUSADE_IN_PREPARATION: "Проти нас готується хрестовий похід"
  ALERT_TARGET_OF_CRUSADE_IN_PREPARATION_ENTRY: "Об’єднання «[INTERNATIONAL_ORGANIZATION.GetName]» готує проти нас похід.\nПідготовка: $VAL|0$%\nВійна розпочнеться, коли це значення сягне 100%."
+ ALERT_TARGET_OF_CRUSADE_IN_PREPARATION_SUBJECT: "A crusade is being prepared against our [subject|e] $SUBJECT$"
+ ALERT_TARGET_OF_CRUSADE_IN_PREPARATION_SUBJECT_ENTRY: "The [INTERNATIONAL_ORGANIZATION.GetName] is being prepared against our [subject|e] $SUBJECT$.\nPreparation: $VAL|0$%\nWar will be declared once preparation reaches 100%."
  ALERT_SUBJECT_TARGET_OF_CRUSADE_IN_PREPARATION: "Проти нашого сюзерена готується хрестовий похід"
  ALERT_SUBJECT_TARGET_OF_CRUSADE_IN_PREPARATION_ENTRY: "Об’єднання «[INTERNATIONAL_ORGANIZATION.GetName]» готує хрестовий похід проти нашого [overlord|e] $OVERLORD$.\nМи будемо втягнені у війну як [subject|e].\nПідготовка: $VAL|0$%\nВійна розпочнеться, коли це значення сягне 100%."
  ALERT_CAN_JOIN_TARGETTED_IO: "Ми можемо вступити до міжнародного об'єднання"

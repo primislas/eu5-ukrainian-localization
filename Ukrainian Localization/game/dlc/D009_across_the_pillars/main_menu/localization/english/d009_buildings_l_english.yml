@@ -11,7 +11,7 @@
  qadi_office: "Qāḍī Office"
  qadi_office_desc: "The #italic qāḍī#! is the judge of the holy law, his court the seat of justice in any city of the faithful. Established in the capitals of our subject realms, the #italic qāḍī#! settles disputes, registers contracts, and weighs every grievance against the #italic sharī'ah#!. Where he sits, the order of our house is upheld, the unruly are brought to heel, and a subject's loyalty is bound ever closer to their overlord."
  qadi_office_maintenance: "Qāḍī Office Maintenance"
- can_only_be_built_via_qadi_gc_action_tt: "This [building|e] cannot be raised through ordinary construction. It is founded in the [capital|e] of a [subject|e] only through the [ShowGenericActionName('adu_build_qadi_office')] [action|e], available during the [GetSituationByKey('golden_century').GetName] [situation|e] when we reach #Y 75#! [gc_colonial_dominance|e]"
+ can_only_be_built_via_qadi_gc_action_tt: "This [building|e] cannot be raised through ordinary construction. It is founded in the [capital|e] of one of our [ShowSubjectTypeName('colonial_nation')] [subjects|e] only through the [ShowGenericActionName('adu_build_qadi_office')] [action|e], available during the [GetSituationByKey('golden_century').GetName] [situation|e] when we reach #Y 75#! [gc_colonial_dominance|e]. The action also requires that we are at peace and hold no [loans|e]. Each [capital] can host only one"
  madinat_al_zahra: "Madīna az-Zahrā'"
  madinat_al_zahra_desc: "Known as 'The Radiant City', $madinat_al_zahra$ will allow us to further expand our prestige within [ShowRegionName('iberia_region')]."
  palazzo_ajutamicristo: "Palazzo Ajutamicristo"

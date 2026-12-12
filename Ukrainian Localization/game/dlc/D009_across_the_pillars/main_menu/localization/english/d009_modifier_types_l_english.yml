@@ -21,6 +21,8 @@
  MODIFIER_TYPE_DESC_allow_dawa_bureaucracy_modifier: "Unlocks the $dawa_bureaucracy$ [bureaucracy|e]."
  MODIFIER_TYPE_NAME_allow_andalusi_refugee_town_rights: "Allows [ShowTownRightsName('andalusi_refugee_town_rights')]"
  MODIFIER_TYPE_DESC_allow_andalusi_refugee_town_rights: "This allows us to grant the [ShowTownRightsName('andalusi_refugee_town_rights')] [town_rights|e] to our [locations|e]."
+ MODIFIER_TYPE_NAME_allow_iberian_aljama_charter_town_rights: "Allows [ShowTownRightsName('iberian_aljama_charter')]"
+ MODIFIER_TYPE_DESC_allow_iberian_aljama_charter_town_rights: "This allows us to grant the [ShowTownRightsName('iberian_aljama_charter')] [town_rights|e] to our [locations|e]."
  MODIFIER_TYPE_NAME_monthly_granadan_sovereignty: "Monthly Granadan Sovereignty"
  MODIFIER_TYPE_DESC_monthly_granadan_sovereignty: "This impacts the monthly change of [GetCountry('GRA').GetName]'s [granadan_sovereignty|e] during the [ShowSituationName('battle_for_the_strait')].\n#Y Has no effect outside of the Battle for the Strait situation.#!"
  MODIFIER_TYPE_NAME_granadan_sovereignty_modifier: "Granadan Sovereignty Modifier"

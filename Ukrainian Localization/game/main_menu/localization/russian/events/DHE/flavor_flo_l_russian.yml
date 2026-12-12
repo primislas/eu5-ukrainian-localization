@@ -250,6 +250,8 @@
  flavor_flo.62.a: "[target_character.GetNameWithNoTooltip] будет [Select_CString(target_character.IsFemale,'достойной правительницей', 'достойным правителем')]."
  flavor_flo.62.a.entry: "Тепло поприветствуем его."
  flavor_flo.62.b: "Чтобы править страной, тугого кошелька недостаточно."
+ flo_medici_tag_exists: "[ShowCountryNameIfActive('MEDICI')] [country|e] существует"
+ our_ruler_is_the_same_as_medici_tag: "[ruler|e] [ROOT.GetCountry.GetName] — такой же, как у [ShowCountryNameIfActive('MEDICI')]"
  flavor_flo.63.title: "[target_character.GetNameWithNoTooltip]"
  flavor_flo.63.entry: "Английский кондотьер Джон Хоквуд"
  flavor_flo.63.desc: "[target_character.GetName] — опытный наёмник из #TOOLTIP:REGION,great_britain_region,X #L Великобритании#!#!, участвовавший во многих конфликтах на стороне своего монарха. Однако теперь он желает поступить на службу одной из богатых республик #TOOLTIP:REGION,italy_region,X #L Италии#!#!. Нам бы пригодились услуги закалённого #italic кондотьера#!…"

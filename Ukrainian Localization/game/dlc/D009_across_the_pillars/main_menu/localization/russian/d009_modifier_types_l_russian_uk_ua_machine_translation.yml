@@ -21,6 +21,8 @@
  MODIFIER_TYPE_DESC_allow_dawa_bureaucracy_modifier: "Доступна [Concept('bureaucracy', 'установа')|e] «$dawa_bureaucracy$»"
  MODIFIER_TYPE_NAME_allow_andalusi_refugee_town_rights: "Дозволяє міські права різновиду «[ShowTownRightsName('andalusi_refugee_town_rights')]»"
  MODIFIER_TYPE_DESC_allow_andalusi_refugee_town_rights: "Дозволяє нам надавати своїм [Concept('locations', 'місцевостям')|e] [Concept('town_rights', 'міські права')|e] виду «[ShowTownRightsName('andalusi_refugee_town_rights')]»."
+ MODIFIER_TYPE_NAME_allow_iberian_aljama_charter_town_rights: "Allows [ShowTownRightsName('iberian_aljama_charter')]"
+ MODIFIER_TYPE_DESC_allow_iberian_aljama_charter_town_rights: "This allows us to grant the [ShowTownRightsName('iberian_aljama_charter')] [town_rights|e] to our [locations|e]."
  MODIFIER_TYPE_NAME_monthly_granadan_sovereignty: "Щомісячний суверенітет Гранади"
  MODIFIER_TYPE_DESC_monthly_granadan_sovereignty: "Впливає на щомісячну зміну #L [GetCountry('GRA').GetAdjective|l]ого#! [Concept('granadan_sovereignty', 'суверенітету')|e] під час ситуації «[ShowSituationName('battle_for_the_strait')]».\n#Y Не діє за межами ситуації «Битва за протоку».#!"
  MODIFIER_TYPE_NAME_granadan_sovereignty_modifier: "Модифікатор гранадського суверенітету"

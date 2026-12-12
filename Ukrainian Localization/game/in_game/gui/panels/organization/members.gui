@@ -996,9 +996,10 @@ template io_join_button_tooltip {
 		}
 		blockoverride "tooltip_content" {
 			TooltipFlavorTextBlock = {
+				datacontext = "[InternationalOrganizationsView.GetInternationalOrganization]"
 				blockoverride "text" {
-					visible = "[Not(StringIsEmpty(UIAction.GetDescription))]"
-					text = "[UIAction.GetDescription]"
+					visible = "[Not(StringIsEmpty(Localize( Concatenate(InternationalOrganization.GetType.GetNameKey, '_desc') )))]"
+					text = "[Localize( Concatenate(InternationalOrganization.GetType.GetNameKey, '_desc') )]"
 				}
 			}
 			TooltipStringPairList = {
@@ -1008,12 +1009,23 @@ template io_join_button_tooltip {
 				}
 				textcontext = "[UIAction.GetEffects]"
 			}
-			TooltipRequirementsList = {
+			TooltipScrolledRequirementsList = {
 				visible = "[And(Not(UIAction.IsEnabled), Not(StringIsEmpty(UIAction.GetConditions)))]"
+				blockoverride "block_scrollarea" { maximumsize = { -1 300 }}
+				blockoverride "set_textcontext" {
+					ontextcontextchanged = "[SetRequirementsListFromTextContextWithTitle(PdxGuiWidget.AccessSelf)]"
+				}
 				blockoverride "block_title" {
 					text = "IO_INVITE_WHY_CANNOT_JOIN_REASONS_T"
 				}
 				textcontext = "[UIAction.GetConditions]"
+			}
+			TooltipConditionList = {
+				visible = "[And3(StringIsEmpty(UIAction.GetEffects), StringIsEmpty(UIAction.GetConditions), Not(StringIsEmpty(InternationalOrganizationsView.GetInternationalOrganization.GetTargetValidityReason)))]"
+				blockoverride "block_title" {
+					text = "IO_JOIN_TARGET_REQUIREMENTS"
+				}
+				textcontext = "[InternationalOrganizationsView.GetInternationalOrganization.GetTargetValidityReason]"
 			}
 		}
 	}

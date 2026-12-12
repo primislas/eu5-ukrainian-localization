@@ -828,7 +828,7 @@
  STATIC_MODIFIER_NAME_parl_commodity_exchange_mod: "Товарная биржа"
  STATIC_MODIFIER_NAME_parl_maritime_trade_mod: "Поощрение морской торговли"
  STATIC_MODIFIER_NAME_parl_trading_companies_mod: "Лицензирование торговых компаний"
- STATIC_MODIFIER_NAME_parl_customs_houses_mod: "Таможни"
+ STATIC_MODIFIER_NAME_parl_customs_houses_mod: "Взимание ввозных пошлин"
  STATIC_MODIFIER_NAME_parl_artisan_guilds_mod: "Ремесленные гильдии"
  STATIC_MODIFIER_NAME_parl_trade_insurance_mod: "Страхование для купцов"
  STATIC_MODIFIER_NAME_parl_postal_relay_mod: "Сеть почтовых станций"

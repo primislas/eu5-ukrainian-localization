@@ -105,3 +105,7 @@
  avoid_american_colonization: "Отказ от траты сил на Америки"
  avoid_african_colonization: "Отказ от траты сил на Африку"
  avoid_oceania_colonization: "Отказ от траты сил на Океанию"
+ castile_conquer_spain_secondary: "Продолжить путь к объединённой Испании"
+ castile_conquer_the_strait: "Изгнать Маринидов из пролива"
+ morocco_conquer_iberia_secondary: "Продвинуться вглубь $iberia_region$"
+ morocco_conquer_the_strait: "Удержать оба берега пролива"

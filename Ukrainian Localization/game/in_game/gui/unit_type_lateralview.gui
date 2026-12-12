@@ -236,6 +236,7 @@ lateralview = {
 				vbox = {
 					layoutpolicy_horizontal = expanding
 					datacontext = "[UnitTypeLateralView.GetUnitType]"
+					visible = "[SubUnitType.HasUpgradeChainFor(GetPlayerOrLobbyCountry)]"
 					using = SubUnitUpgradePath
 				}
 			}

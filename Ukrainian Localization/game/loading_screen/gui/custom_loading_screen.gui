@@ -382,10 +382,80 @@ types ScrollbarTypes
 			}
 		}
 	}
+
+	type ScrollbarHorizontal = scrollbar {
+		ignore_layout = yes
+		name = "horizontal_scrollbar"
+		size = { 12 12 }
+		wheelstep = 60
+		direction = horizontal
+
+		track = {
+			button = {
+				focuspolicy = none
+				gfxtype = buttongfx
+				maximumsize = { -1 12 }
+
+				using = color_black_texture
+				spriteType = Corneredtiled
+				spriteborder = { 10 0 }
+				effectname = "NoHighlight"
+				alpha = 0.3
+
+				modify_texture = {
+					name = "mask"
+					texture = "gfx/interface/component_masks/mask_fade_horizontal_middle_thick.dds"
+					blend_mode = alphamultiply
+					spriteType = Corneredstretched
+					spriteborder = { 12 0 }
+					alpha = 1
+				}
+			}
+		}
+
+		slider = {
+			button = {
+				focuspolicy = none
+				gfxtype = buttongfx
+				parentanchor = vcenter
+
+				texture = "gfx/interface/colors/new_gold.dds"
+				spriteType = Corneredtiled
+				minimumsize = { 30 8 }
+				maximumsize = { -1 8 }
+
+				modify_texture = {
+					using = overlay_stone_texture
+					blend_mode = overlay
+				}
+
+				glow = {
+					name = "drop_shadow"
+					glow_radius = 4
+					color = {0.0 0.0 0.0 1.0}
+					alpha = 0.99
+				}
+			}
+		}
+
+		dec_button = {
+			button = {
+			}
+		}
+
+		inc_button = {
+			button = {
+			}
+		}
+	}
 }
 
 template Scrollbar_Vertical {
 	ScrollbarVertical = {}
+}
+
+template Scrollbar_Horizontal {
+	ScrollbarHorizontal = {}
 }
 
 template Scrollbar_Show_Hide_Animation {

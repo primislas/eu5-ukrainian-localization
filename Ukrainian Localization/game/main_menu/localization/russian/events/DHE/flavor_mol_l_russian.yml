@@ -32,3 +32,5 @@
  flavor_mol.1004.b.entry: "Мы не можем отвернуться от них."
  opinion_hun_moldavian_push: "Молдавский натиск"
  become_moldavia_tt: "Основание #Y Молдавии#! и создание #TOOLTIP:SUBJECT_TYPE,march,X #L марки#!#! на положении [Concept('subject', 'ленника')|e] #ONCLICK:COUNTRY,[root_country.Custom('CL_tt')] #TOOLTIP:COUNTRY,[root_country.Custom('CL_tt')],X [root_country.Custom('CL_GEN')|L]#!#!"
+ flavor_mol.1000.trigger_subject: "[GetCountry('GLH').GetName] имеет [ShowCultureName('moldovan')] [subject|e] в области [ShowAreaName('moldavia_area')] или присутствует там"
+ flavor_mol.1000.trigger_no_human_subject: "Ни один [ShowCultureName('moldovan')] [subject|e] в [GetCountry('GLH').GetName] или [ShowAreaName('moldavia_area')] с присутствием там не контролируется игроком"

@@ -21,6 +21,7 @@
  zayyanid_pretenders_decision.a: "[ROOT.GetCountry.Custom('common_string_positive')]"
  zayyanid_pretenders_decision.a.entry: "$common_string_great$"
  zayyanid_prince_takes_over: "Приход к власти принца из [Concept('dynasty', 'династия')|e] #TOOLTIP:DYNASTY,$zayyanid_dynasty_tt$,X #L Зайянидов#!#!"
+ tle_has_no_truce_with_overlord: "Нет [truce|e] с [overlord|e]"
  flavor_tle.4.title: "$flavor_tle.7.title$"
  flavor_tle.4.desc: "Обстановка в #ONCLICK:COUNTRY,[from_country.Custom('CL_tt')] #TOOLTIP:COUNTRY,[from_country.Custom('CL_tt')],X [from_country.Custom('CL_PREP')|L]#!#! с каждым днём становится всё опаснее. Многие претенденты из династии [target_dynasty.GetName] вышли из тени и активно ищут поддержки среди #TOOLTIP:CULTURE,$zenati_tt$,X #L зенетских#!#! племён, проживающие в этих краях. Если местные сословия не удастся склонить на нашу сторону, [target_location.GetName] может стать центром народного восстания, которое положит конец нашему господству в #TOOLTIP:REGION,maghreb_region,X #L Магрибе#!#!. Смо[target_country.Custom('end_gegu')] ли [target_country.GetName] справиться с надвигающейся бурей?"
  flavor_tle.4.a: "Нельзя игнорировать эти предупреждения."

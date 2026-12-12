@@ -732,3 +732,4 @@
  cas_mercedes_enriquenas_desc: "Постоянное предоставление обширных земельных владений и титулов обеспечивает лояльность тех, кто возвёл нас на престол."
  lon_principado_de_asturias: "Principado de Asturias"
  lon_principado_de_asturias_desc: "Княжество Астурия — официальный титул, присваиваемый наследнику престола, обязывающий знать признать законность наследования и наделяющий наследника символической властью старейшего христианского королевства."
+ consolidated_corruption_low_legitimacy_tt: "Имеет менее #Y 100,00#! [ROOT.GetCountry.GetGovernmentPowerConcept] (сейчас: [ROOT.GetCountry.GetFixedPointCurrencyValue('government_power')|Y])"

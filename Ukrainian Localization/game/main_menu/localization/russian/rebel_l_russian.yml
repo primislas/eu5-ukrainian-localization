@@ -436,3 +436,6 @@
  REBEL_LEGEND_GROWING: "Растущая угроза"
  REBEL_LEGEND_MINOR_SUPPORT: "Незначительная поддержка мятежников"
  REBEL_MAPMODE_NO_PRESENCE: "На этой территории нет мятежников."
+ RSI_ESTATE_POP_SATISFACTION: "[pops|e] присоединяются к этим повстанцам из-за собственного [pop_satisfaction|e], а не из-за [estate_satisfaction|e] [ESTATE.GetNameWithNoTooltip] ($SAT|1%$). [pop|e] продолжает бунтовать, пока его [pop_satisfaction] не превысит порог его [location|e]."
+ RSI_LOCATION_ENTRY: "$BULLET$[LOCATION.GetName]: $POP|V$@population! на уровне $SAT|1%$, перестаёт бунтовать выше $LEAVE|0%$"
+ RSI_MORE_LOCATIONS: "$BULLET$ ещё $COUNT|V$ [locations|e]"

@@ -24,6 +24,7 @@ template button_common_textobj_template {
 			size = { 100% 100% }
 			autoresize = no
 			align = center|nobaseline
+			elide = right
 			block "button_text_properties" {
 				default_format = "#color_white"
 			}

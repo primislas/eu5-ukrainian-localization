@@ -475,10 +475,12 @@ basic_priority_dialog = {
 				}
 
 				widget = {
-					size = { 860 260 }
+					size = { 880 260 }
+					scissor = yes
 					
 					ecs_scene_viewer_widget =  {
-						size = { 100% 100% }
+						parentanchor = center
+						size = { 100% 136% }
 						name = "event_window_scene_viewer"
 						datacontext = "[Player]"
 						scene = "[Country.GetGovernment.GetRulerOrRegent.GenerateCharacterSceneDesc]"
@@ -495,7 +497,7 @@ basic_priority_dialog = {
 
 						using = bg_age_event_frame
 						using = agenda_scrollarea_setup
-						minimumsize = { 860 -1 }
+						minimumsize = { 880 -1 }
 
 						scrollwidget = {
 							vbox = {

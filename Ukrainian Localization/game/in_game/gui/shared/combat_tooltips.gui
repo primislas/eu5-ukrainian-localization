@@ -572,7 +572,7 @@ template SubUnitType_tooltip {
 					}
 		
 					TooltipManualTableField = {
-						visible = "[SubUnitType.HasUpgradeChain]"
+						visible = "[SubUnitType.HasUpgradeChainFor(GetPlayerOrLobbyCountry)]"
 						using = SubUnitUpgradePath
 					}
 					TooltipFlavorTextBlock = {
@@ -604,7 +604,7 @@ template SubUnitUpgradePath {
 
 			# Predecessors (oldest first)
 			hbox = {
-				datamodel = "[SubUnitType.GetUpgradeChainBefore]"
+				datamodel = "[SubUnitType.GetUpgradeChainBeforeFor(GetPlayerOrLobbyCountry)]"
 				item = {
 					hbox = {
 						spacing = 4

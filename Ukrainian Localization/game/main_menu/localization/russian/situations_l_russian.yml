@@ -1025,3 +1025,6 @@
  STARVING_PROVINCES: "[Concept('starving', 'Голодающие')|e] [Concept('provinces', 'провинции')|e]"
  select_market: "Выбрать [Concept('market', 'рынок')|e]"
  no_markets_available: "@trigger_no! Нет доступных [Concept('markets', 'рынков')|e]"
+ delhi_ally_or_supporter: "[ally|e] или сторонник"
+ any_italian_league_has_at_least_200_locations_in_italy: "Любое #italic Итальянское лига#! [international_organization|e] владеет не менее чем #Y 200#! [locations|e] в [ShowRegionName('italy_region')]"
+ IW_SORT_LEAGUE: "Сортировать по лиге"

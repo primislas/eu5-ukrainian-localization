@@ -1,4 +1,5 @@
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -15,6 +16,9 @@ _KEEP_AS_IS_FILES: set[str] = {
     "cw_localize_l_russian.yml",
     "localization_commands_l_russian.yml",
 }
+
+
+COLON_QUOTE_PATTERN = re.compile(r'(^[^:]+:)"')
 
 
 def copy_custom_loc():
@@ -118,6 +122,7 @@ def validate_and_fix_localization_file(file_path: Path, fix_double_quotes: bool 
         orig_len = len(line)
         line = line.replace(":\t\"", ": \"")
         line = line.replace("\t", "")
+        line = COLON_QUOTE_PATTERN.sub(r'\1 "', line, count=1)
         if len(line) != orig_len:
             removed_tab_symbols += 1
 

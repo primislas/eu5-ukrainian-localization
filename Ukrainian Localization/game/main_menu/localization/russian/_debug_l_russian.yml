@@ -98,3 +98,4 @@
  angry.peasants.test.desc: "Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum"
  angry.peasants.test.a: "О нет ах да ПРЕСТИЖ"
  angry.peasants.test.b: "ЛЕГИТИМНОСТЬ"
+ TOOLTIP_DEBUG_IS_CONTENT_HIGHLIGHTED: "Контент выделен: $HIGHLIGHTED$"

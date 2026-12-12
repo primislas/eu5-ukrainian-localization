@@ -437,3 +437,4 @@
  flavor_pol.1603.b: "[ROOT.GetCountry.GetReligion.GetGodName] им судья."
  flavor_pol.1603.b.entry: "Бог им судья."
  flavor_pol.1603.a: "Приятно иметь с вами дело!"
+ flavor_pol.55.desc.no_enemy: "До недавнего времени [ROOT.GetCountry.GetLongName] и [POL_partner_country.GetLongName] переживали до боли знакомую историю двух соперничающих держав, борющихся за господство в своем регионе. Теперь же, когда со всех сторон появились враги, способные в любой момент одолеть каждую из них, эти две страны стали ближе, чем когда-либо. Чтобы закрепить такое положение дел, [POL_partner_country.GetAdjective] [POL_partner_country.GetGovernment.GetEstateName('nobles_estate')] предложило заключить брак между [POL_proposed_polish_candidate.GetName] и [POL_proposed_lithuanian_candidate.GetName]."

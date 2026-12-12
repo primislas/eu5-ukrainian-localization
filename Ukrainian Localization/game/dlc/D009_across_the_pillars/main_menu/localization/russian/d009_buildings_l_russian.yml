@@ -11,7 +11,7 @@
  qadi_office: "Палата кади"
  qadi_office_desc: "#italic Кади#! — это судья шариатского права, чья обитель служит оплотом правосудия в любом городе правоверных. Назначаемый из столиц наших вассальных государств, #italic кади#! разрешает споры, регистрирует договоры и соизмеряет каждую жалобу с нормами #italic шариата#!. Его власть поддерживает порядок нашего дома, усмиряет строптивцев и укрепляет преданность подданных своему сюзерену."
  qadi_office_maintenance: "Содержание кади"
- can_only_be_built_via_qadi_gc_action_tt: "Это [Concept('building', 'сооружение')|e] нельзя построить привычным способом. Его можно только основать в [Concept('capital', 'столице')|e] [Concept('subject', 'ленника')|e] с помощью [Concept('action', 'действия')|e] «[ShowGenericActionName('adu_build_qadi_office')]», доступного в [Concept('situation', 'ситуации')|e] «[GetSituationByKey('golden_century').GetName]» при достижении нами #Y 75#! ед. [Concept('gc_colonial_dominance', 'колониального доминирования')|e]"
+ can_only_be_built_via_qadi_gc_action_tt: "Это [building|e] нельзя возвести обычным строительством. Оно основывается в [capital|e] одного из наших [ShowSubjectTypeName('colonial_nation')] [subjects|e] только через [ShowGenericActionName('adu_build_qadi_office')] [action|e], доступное во время [GetSituationByKey('golden_century').GetName] [situation|e], когда мы достигаем #Y 75#! [gc_colonial_dominance|e]. Это действие также требует, чтобы мы находились в мире и не имели [loans|e]. Каждая [capital] может вместить только одно"
  madinat_al_zahra: "Мадина аз-Захра"
  madinat_al_zahra_desc: "Известная как «Сияющий город», $madinat_al_zahra$ позволит нам укрепить наш престиж в регионе [ShowRegionName('iberia_region')]."
  palazzo_ajutamicristo: "Палаццо Аюта-Мичкристо"

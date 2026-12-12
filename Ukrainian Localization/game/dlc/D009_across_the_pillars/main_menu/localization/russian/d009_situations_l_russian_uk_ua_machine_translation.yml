@@ -248,6 +248,7 @@
  mor_cultivate_andalusi_influence_action_progress_wordier: "#explanation_link $MODIFIER_TYPE_NAME_monthly_influence_over_granada$#!: $mor_cultivate_andalusi_influence_action_progress$"
  mor_cultivate_andalusi_influence_action_progress_long_wordier: "@diplomacy! $mor_cultivate_andalusi_influence_action_progress$"
  mor_cultivate_andalusi_influence_action_progress_tooltip: "$MODIFIER_TYPE_DESC_monthly_influence_over_granada$"
+ mor_cultivate_andalusi_influence_no_iberian_foothold_tt: "With no land of our own or of our [subjects|e] in [ShowRegionName('iberia_region')], we must hold more than #Y 45%#! of the combined strength of ourselves and [GetCountry('CAS').GetName]"
  cas_pressure_andalusi_court: "Тиснути на андалуський двір"
  cas_pressure_andalusi_court_desc: "[GetCountry('GRA').GetGovernment.GetCourtTitle|U] #ONCLICK:COUNTRY,[GetCountry('GRA').GetID] #TOOLTIP:COUNTRY,[GetCountry('GRA').GetID],X [GetCountry('GRA').Custom('CL_GEN')|L]#!#! поступово поступається нашому тиску, який ми чинимо всіма засобами — від угод про плату за захист до погрози набігів кабальгади на порубіжжі. З кожним місяцем наш вплив на [GetCountry('GRA').Custom('rank_ua_ACC')|l] посилюється, а #L [GetCountry('MOR').GetAdjective|l]ий#! — слабшає."
  cas_pressure_andalusi_court_action: "Тиснути на андалуський двір"

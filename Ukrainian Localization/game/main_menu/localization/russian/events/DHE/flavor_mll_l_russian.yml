@@ -111,3 +111,4 @@
  mll_exchange_of_montpellier.b: "Передадим [GetCountry('FRA').Custom('longname_ua_wntt_DAT')] Монпелье в обмен на гарантии."
  mll_exchange_of_montpellier.c: "[ShowLocationNameWithNoTooltip('montpellier')] — [GetCountry('MLL').GetAdjectiveWithNoTooltip|l]ая земля!"
  mll_french_support_for_montpellier_tt: "[GetCountry('FRA').GetName] на 50 лет получ[GetCountry('FRA').Custom('end_itat')] #G +100#! к принятию любого нашего движения за независимость."
+ mll_a_hub_of_mediterranean_trade_location_rank_requirement_tt: "[location_rank|e] не ниже уровня [ShowLocationRankName('city')] или [ShowLocationRankName('megalopolis')]"

@@ -317,6 +317,13 @@ organization_religious_theme = {
 
 															tooltipwidget = {
 																ContextualTooltipType = {
+																	blockoverride "title_icon" {
+																		icon = {
+																			using = tooltip_title_icon_size
+																			texture = "gfx/interface/icons/laws/resolutions/law_voting.dds"
+																		}
+																	}
+
 																	blockoverride "title_text" {
 																		text = "[Select_CString(PdxGuiWidget.HasTooltipMetaTitle, PdxGuiWidget.GetTooltipMetaTitle, UIAction.GetTitle)]"
 																	}
@@ -449,6 +456,13 @@ organization_religious_theme = {
 
 																tooltipwidget = {
 																	ContextualTooltipType = {
+																		blockoverride "title_icon" {
+																			icon = {
+																				using = tooltip_title_icon_size
+																				texture = "gfx/interface/icons/laws/resolutions/law_voting.dds"
+																			}
+																		}
+
 																		blockoverride "title_text" {
 																			text = "[Select_CString(PdxGuiWidget.HasTooltipMetaTitle, PdxGuiWidget.GetTooltipMetaTitle, UIAction.GetTitle)]"
 																		}
@@ -582,6 +596,13 @@ organization_religious_theme = {
 
 																tooltipwidget = {
 																	ContextualTooltipType = {
+																		blockoverride "title_icon" {
+																			icon = {
+																				using = tooltip_title_icon_size
+																				texture = "gfx/interface/icons/laws/resolutions/law_voting.dds"
+																			}
+																		}
+
 																		blockoverride "title_text" {
 																			text = "[Select_CString(PdxGuiWidget.HasTooltipMetaTitle, PdxGuiWidget.GetTooltipMetaTitle, UIAction.GetTitle)]"
 																		}
@@ -670,6 +691,13 @@ organization_religious_theme = {
 
 																tooltipwidget = {
 																	ContextualTooltipType = {
+																		blockoverride "title_icon" {
+																			icon = {
+																				using = tooltip_title_icon_size
+																				texture = "gfx/interface/icons/laws/resolutions/law_voting.dds"
+																			}
+																		}
+
 																		blockoverride "title_text" {
 																			text = "[Select_CString(PdxGuiWidget.HasTooltipMetaTitle, PdxGuiWidget.GetTooltipMetaTitle, UIAction.GetTitle)]"
 																		}
@@ -805,6 +833,13 @@ organization_religious_theme = {
 
 																tooltipwidget = {
 																	ContextualTooltipType = {
+																		blockoverride "title_icon" {
+																			icon = {
+																				using = tooltip_title_icon_size
+																				texture = "gfx/interface/icons/laws/resolutions/law_voting.dds"
+																			}
+																		}
+
 																		blockoverride "title_text" {
 																			text = "[Select_CString(PdxGuiWidget.HasTooltipMetaTitle, PdxGuiWidget.GetTooltipMetaTitle, UIAction.GetTitle)]"
 																		}

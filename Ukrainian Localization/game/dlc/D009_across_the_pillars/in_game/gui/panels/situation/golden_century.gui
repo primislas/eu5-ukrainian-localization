@@ -46,7 +46,7 @@ template ga_threshold_modifier_reward {
 		text_multi = {
 			margin = { 6 0 }
 			block "ga_threshold_modifier_eu_spa_visible" {
-				visible = "[And(EqualTo_string(MonthlySavedVariable.GetTag, 'gc_european_dominance'), Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self)))]"
+				visible = "[And(EqualTo_string(MonthlySavedVariable.GetTag, 'gc_european_dominance'), GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch'))]"
 			}
 			layoutpolicy_horizontal = expanding
 			minimumsize = { 420 -1 }
@@ -58,7 +58,7 @@ template ga_threshold_modifier_reward {
 		text_multi = {
 			margin = { 6 0 }
 			block "ga_threshold_modifier_eu_adu_visible" {
-				visible = "[And(EqualTo_string(MonthlySavedVariable.GetTag, 'gc_european_dominance'), Not(Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self))))]"
+				visible = "[And(EqualTo_string(MonthlySavedVariable.GetTag, 'gc_european_dominance'), Not(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch')))]"
 			}
 			layoutpolicy_horizontal = expanding
 			minimumsize = { 420 -1 }
@@ -70,7 +70,7 @@ template ga_threshold_modifier_reward {
 		text_multi = {
 			margin = { 6 0 }
 			block "ga_threshold_modifier_col_spa_visible" {
-				visible = "[And(EqualTo_string(MonthlySavedVariable.GetTag, 'gc_colonial_dominance'), Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self)))]"
+				visible = "[And(EqualTo_string(MonthlySavedVariable.GetTag, 'gc_colonial_dominance'), GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch'))]"
 			}
 			layoutpolicy_horizontal = expanding
 			minimumsize = { 420 -1 }
@@ -82,7 +82,7 @@ template ga_threshold_modifier_reward {
 		text_multi = {
 			margin = { 6 0 }
 			block "ga_threshold_modifier_col_adu_visible" {
-				visible = "[And(EqualTo_string(MonthlySavedVariable.GetTag, 'gc_colonial_dominance'), Not(Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self))))]"
+				visible = "[And(EqualTo_string(MonthlySavedVariable.GetTag, 'gc_colonial_dominance'), Not(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch')))]"
 			}
 			layoutpolicy_horizontal = expanding
 			minimumsize = { 420 -1 }
@@ -220,11 +220,11 @@ types GoldenCenturyTypes {
 							layoutpolicy_horizontal = expanding
 							visible = "[EqualTo_string(MonthlySavedVariable.GetTag, 'gc_european_dominance')]"
 							GoldenCenturyUnlockRow = {
-								visible = "[Not(Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self)))]"
+								visible = "[Not(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch'))]"
 								datacontext = "[GetGenericAction('invoke_ummayad_legacy')]"
 							}
 							GoldenCenturyUnlockRow = {
-								visible = "[Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self))]"
+								visible = "[GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch')]"
 								datacontext = "[GetGenericAction('spa_edict_expulsion')]"
 							}
 						}
@@ -232,11 +232,11 @@ types GoldenCenturyTypes {
 							layoutpolicy_horizontal = expanding
 							visible = "[EqualTo_string(MonthlySavedVariable.GetTag, 'gc_colonial_dominance')]"
 							GoldenCenturyUnlockRow = {
-								visible = "[Not(Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self)))]"
+								visible = "[Not(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch'))]"
 								datacontext = "[GetGenericAction('adu_charter_saharan_trade_house')]"
 							}
 							GoldenCenturyUnlockRow = {
-								visible = "[Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self))]"
+								visible = "[GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch')]"
 								datacontext = "[GetGenericAction('spa_increase_capital_market_demands')]"
 							}
 						}
@@ -278,11 +278,11 @@ types GoldenCenturyTypes {
 							layoutpolicy_horizontal = expanding
 							visible = "[EqualTo_string(MonthlySavedVariable.GetTag, 'gc_european_dominance')]"
 							GoldenCenturyUnlockRow = {
-								visible = "[Not(Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self)))]"
+								visible = "[Not(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch'))]"
 								datacontext = "[GetGenericAction('adu_muster_the_ghuzat')]"
 							}
 							GoldenCenturyUnlockRow = {
-								visible = "[Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self))]"
+								visible = "[GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch')]"
 								datacontext = "[GetGenericAction('spa_patronize_golden_century')]"
 							}
 						}
@@ -290,11 +290,11 @@ types GoldenCenturyTypes {
 							layoutpolicy_horizontal = expanding
 							visible = "[EqualTo_string(MonthlySavedVariable.GetTag, 'gc_colonial_dominance')]"
 							GoldenCenturyUnlockRow = {
-								visible = "[Not(Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self)))]"
+								visible = "[Not(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch'))]"
 								datacontext = "[GetGenericAction('adu_dispatch_gold_caravan')]"
 							}
 							GoldenCenturyUnlockRow = {
-								visible = "[Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self))]"
+								visible = "[GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch')]"
 								datacontext = "[GetGenericAction('spa_issue_royal_decree')]"
 							}
 						}
@@ -336,11 +336,11 @@ types GoldenCenturyTypes {
 							layoutpolicy_horizontal = expanding
 							visible = "[EqualTo_string(MonthlySavedVariable.GetTag, 'gc_european_dominance')]"
 							GoldenCenturyUnlockRow = {
-								visible = "[Not(Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self)))]"
+								visible = "[Not(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch'))]"
 								datacontext = "[GetGenericAction('adu_proclaim_a_fatwa')]"
 							}
 							GoldenCenturyUnlockRow = {
-								visible = "[Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self))]"
+								visible = "[GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch')]"
 								datacontext = "[GetGenericAction('spa_enforce_conformity')]"
 							}
 						}
@@ -348,11 +348,11 @@ types GoldenCenturyTypes {
 							layoutpolicy_horizontal = expanding
 							visible = "[EqualTo_string(MonthlySavedVariable.GetTag, 'gc_colonial_dominance')]"
 							GoldenCenturyUnlockRow = {
-								visible = "[Not(Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self)))]"
+								visible = "[Not(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch'))]"
 								datacontext = "[GetGenericAction('adu_build_qadi_office')]"
 							}
 							GoldenCenturyUnlockRow = {
-								visible = "[Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self))]"
+								visible = "[GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch')]"
 								datacontext = "[GetGenericAction('spa_demand_tribute_fleets')]"
 							}
 						}
@@ -394,11 +394,11 @@ types GoldenCenturyTypes {
 							layoutpolicy_horizontal = expanding
 							visible = "[EqualTo_string(MonthlySavedVariable.GetTag, 'gc_european_dominance')]"
 							GoldenCenturyUnlockRow = {
-								visible = "[Not(Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self)))]"
+								visible = "[Not(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch'))]"
 								datacontext = "[GetGenericAction('adu_proclaim_crown_al_andalus')]"
 							}
 							GoldenCenturyUnlockRow = {
-								visible = "[Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self))]"
+								visible = "[GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch')]"
 								datacontext = "[GetGenericAction('plan_partition_campaign')]"
 							}
 						}
@@ -406,11 +406,11 @@ types GoldenCenturyTypes {
 							layoutpolicy_horizontal = expanding
 							visible = "[EqualTo_string(MonthlySavedVariable.GetTag, 'gc_colonial_dominance')]"
 							GoldenCenturyUnlockRow = {
-								visible = "[Not(Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self)))]"
+								visible = "[Not(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch'))]"
 								datacontext = "[GetGenericAction('adu_integrate_natives')]"
 							}
 							GoldenCenturyUnlockRow = {
-								visible = "[Or(ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('SPA').Self), ObjectsEqual(GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.Self, GetCountry('CAS').Self))]"
+								visible = "[GetGlobalVariable('battle_for_the_strait_winner_country').GetCountry.HasVariable('gc_christian_branch')]"
 								datacontext = "[GetGenericAction('spa_seize_colony')]"
 							}
 						}
@@ -437,7 +437,7 @@ types GoldenCenturyTypes {
 		allow_outside = yes
 
 		vbox = {
-			visible = "[Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self))]"
+			visible = "[Country.HasVariable('gc_christian_branch')]"
 			parentanchor = top|hcenter
 			widgetanchor = top|hcenter
 			layoutpolicy_vertical = expanding
@@ -475,7 +475,7 @@ types GoldenCenturyTypes {
 		}
 
 		vbox = {
-			visible = "[Not(Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self)))]"
+			visible = "[Not(Country.HasVariable('gc_christian_branch'))]"
 			parentanchor = top|hcenter
 			widgetanchor = top|hcenter
 			layoutpolicy_vertical = expanding
@@ -523,7 +523,7 @@ types GoldenCenturyTypes {
 	type GoldenCenturyArches = vbox {
 		datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('gc_winner_country').GetCountry]"
 		vbox = {
-			visible = "[Not(Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self)))]"
+			visible = "[Not(Country.HasVariable('gc_christian_branch'))]"
 			icon = {
 				size = { 56 55 }
 				using = golden_century_morrocco_arch_texture
@@ -538,7 +538,7 @@ types GoldenCenturyTypes {
 			}
 		}
 		vbox = {
-			visible = "[Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self))]"
+			visible = "[Country.HasVariable('gc_christian_branch')]"
 			icon = {
 				size = { 56 55 }
 				using = golden_century_castile_arch_texture
@@ -552,13 +552,13 @@ types GoldenCenturyTypes {
 				using = golden_century_castile_arch_texture
 			}
 			icon = {
-				visible = "[Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self))]"
+				visible = "[Country.HasVariable('gc_christian_branch')]"
 				size = { 56 80 }
 				using = golden_century_castile_arch_texture
 			}
 		}
 		icon = {
-			visible = "[Not(Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self)))]"
+			visible = "[Not(Country.HasVariable('gc_christian_branch'))]"
 			size = { 56 80 }
 			using = golden_century_morrocco_arch_texture
 		}
@@ -1151,7 +1151,7 @@ situation_panel = {
 					datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('gc_winner_country').GetCountry]"
 					GoldenCenturyActionBanner = {
 						datacontext = "[GetGenericAction('spa_seize_colony')]"
-						visible = "[Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self))]"
+						visible = "[Country.HasVariable('gc_christian_branch')]"
 						blockoverride "gc_banner_text" { text = "[GetGenericAction('spa_seize_colony').GetNameWithNoTooltip]" }
 						blockoverride "gc_banner_tooltip" {
 							tooltipwidget = {
@@ -1182,7 +1182,7 @@ situation_panel = {
 					}
 					GoldenCenturyActionBanner = {
 						datacontext = "[GetGenericAction('spa_demand_tribute_fleets')]"
-						visible = "[Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self))]"
+						visible = "[Country.HasVariable('gc_christian_branch')]"
 						blockoverride "gc_banner_text" { text = "[GetGenericAction('spa_demand_tribute_fleets').GetNameWithNoTooltip]" }
 						blockoverride "gc_banner_tooltip" {
 							tooltipwidget = {
@@ -1213,7 +1213,7 @@ situation_panel = {
 					}
 					GoldenCenturyActionBanner = {
 						datacontext = "[GetGenericAction('spa_issue_royal_decree')]"
-						visible = "[Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self))]"
+						visible = "[Country.HasVariable('gc_christian_branch')]"
 						blockoverride "gc_banner_text" { text = "[GetGenericAction('spa_issue_royal_decree').GetNameWithNoTooltip]" }
 						blockoverride "gc_banner_tooltip" {
 							tooltipwidget = {
@@ -1244,7 +1244,7 @@ situation_panel = {
 					}
 					GoldenCenturyActionBanner = {
 						datacontext = "[GetGenericAction('spa_increase_capital_market_demands')]"
-						visible = "[Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self))]"
+						visible = "[Country.HasVariable('gc_christian_branch')]"
 						blockoverride "gc_banner_text" { text = "[GetGenericAction('spa_increase_capital_market_demands').GetNameWithNoTooltip]" }
 						blockoverride "gc_banner_tooltip" {
 							tooltipwidget = {
@@ -1276,7 +1276,7 @@ situation_panel = {
 		
 					GoldenCenturyMorActionBanner = {
 						datacontext = "[GetGenericAction('adu_integrate_natives')]"
-						visible = "[Not(Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self)))]"
+						visible = "[Not(Country.HasVariable('gc_christian_branch'))]"
 						blockoverride "gc_banner_text" { text = "[GetGenericAction('adu_integrate_natives').GetNameWithNoTooltip]" }
 						blockoverride "gc_banner_tooltip" {
 							tooltipwidget = {
@@ -1307,7 +1307,7 @@ situation_panel = {
 					}
 					GoldenCenturyMorActionBanner = {
 						datacontext = "[GetGenericAction('adu_build_qadi_office')]"
-						visible = "[Not(Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self)))]"
+						visible = "[Not(Country.HasVariable('gc_christian_branch'))]"
 						blockoverride "gc_banner_text" { text = "[GetGenericAction('adu_build_qadi_office').GetNameWithNoTooltip]" }
 						blockoverride "gc_banner_tooltip" {
 							tooltipwidget = {
@@ -1338,7 +1338,7 @@ situation_panel = {
 					}
 					GoldenCenturyMorActionBanner = {
 						datacontext = "[GetGenericAction('adu_dispatch_gold_caravan')]"
-						visible = "[Not(Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self)))]"
+						visible = "[Not(Country.HasVariable('gc_christian_branch'))]"
 						blockoverride "gc_banner_text" { text = "[GetGenericAction('adu_dispatch_gold_caravan').GetNameWithNoTooltip]" }
 						blockoverride "gc_banner_tooltip" {
 							tooltipwidget = {
@@ -1369,7 +1369,7 @@ situation_panel = {
 					}
 					GoldenCenturyMorActionBanner = {
 						datacontext = "[GetGenericAction('adu_charter_saharan_trade_house')]"
-						visible = "[Not(Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self)))]"
+						visible = "[Not(Country.HasVariable('gc_christian_branch'))]"
 						blockoverride "gc_banner_text" { text = "[GetGenericAction('adu_charter_saharan_trade_house').GetNameWithNoTooltip]" }
 						blockoverride "gc_banner_tooltip" {
 							tooltipwidget = {
@@ -1408,7 +1408,7 @@ situation_panel = {
 					datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('gc_winner_country').GetCountry]"
 					GoldenCenturyActionBannerRight = {
 						datacontext = "[GetGenericAction('plan_partition_campaign')]"
-						visible = "[Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self))]"
+						visible = "[Country.HasVariable('gc_christian_branch')]"
 						blockoverride "gc_banner_text" { text = "[GetGenericAction('plan_partition_campaign').GetNameWithNoTooltip]" }
 						blockoverride "gc_banner_tooltip" {
 							tooltipwidget = {
@@ -1439,7 +1439,7 @@ situation_panel = {
 					}
 					GoldenCenturyActionBannerRight = {
 						datacontext = "[GetGenericAction('spa_enforce_conformity')]"
-						visible = "[Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self))]"
+						visible = "[Country.HasVariable('gc_christian_branch')]"
 						blockoverride "gc_banner_text" { text = "[GetGenericAction('spa_enforce_conformity').GetNameWithNoTooltip]" }
 						blockoverride "gc_banner_tooltip" {
 							tooltipwidget = {
@@ -1471,7 +1471,7 @@ situation_panel = {
 					}
 					GoldenCenturyActionBannerRight = {
 						datacontext = "[GetGenericAction('spa_patronize_golden_century')]"
-						visible = "[Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self))]"
+						visible = "[Country.HasVariable('gc_christian_branch')]"
 						blockoverride "gc_banner_text" { text = "[GetGenericAction('spa_patronize_golden_century').GetNameWithNoTooltip]" }
 						blockoverride "gc_banner_tooltip" {
 							tooltipwidget = {
@@ -1503,7 +1503,7 @@ situation_panel = {
 					}
 					GoldenCenturyActionBannerRight = {
 						datacontext = "[GetGenericAction('spa_edict_expulsion')]"
-						visible = "[Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self))]"
+						visible = "[Country.HasVariable('gc_christian_branch')]"
 						blockoverride "gc_banner_text" { text = "[GetGenericAction('spa_edict_expulsion').GetNameWithNoTooltip]" }
 						blockoverride "gc_banner_tooltip" {
 							tooltipwidget = {
@@ -1535,7 +1535,7 @@ situation_panel = {
 		
 					GoldenCenturyMorActionBannerRight = {
 						datacontext = "[GetGenericAction('adu_proclaim_crown_al_andalus')]"
-						visible = "[Not(Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self)))]"
+						visible = "[Not(Country.HasVariable('gc_christian_branch'))]"
 						blockoverride "gc_banner_text" { text = "crown_of_al_andalus" }
 						blockoverride "gc_banner_tooltip" {
 							tooltipwidget = {
@@ -1566,7 +1566,7 @@ situation_panel = {
 					}
 					GoldenCenturyMorActionBannerRight = {
 						datacontext = "[GetGenericAction('adu_proclaim_a_fatwa')]"
-						visible = "[Not(Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self)))]"
+						visible = "[Not(Country.HasVariable('gc_christian_branch'))]"
 						blockoverride "gc_banner_text" { text = "[GetGenericAction('adu_proclaim_a_fatwa').GetNameWithNoTooltip]" }
 						blockoverride "gc_banner_tooltip" {
 							tooltipwidget = {
@@ -1597,7 +1597,7 @@ situation_panel = {
 					}
 					GoldenCenturyMorActionBannerRight = {
 						datacontext = "[GetGenericAction('adu_muster_the_ghuzat')]"
-						visible = "[Not(Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self)))]"
+						visible = "[Not(Country.HasVariable('gc_christian_branch'))]"
 						blockoverride "gc_banner_text" { text = "[GetGenericAction('adu_muster_the_ghuzat').GetNameWithNoTooltip]" }
 						blockoverride "gc_banner_tooltip" {
 							tooltipwidget = {
@@ -1628,7 +1628,7 @@ situation_panel = {
 					}
 					GoldenCenturyMorActionBannerRight = {
 						datacontext = "[GetGenericAction('invoke_ummayad_legacy')]"
-						visible = "[Not(Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self)))]"
+						visible = "[Not(Country.HasVariable('gc_christian_branch'))]"
 						blockoverride "gc_banner_text" { text = "[GetGenericAction('invoke_ummayad_legacy').GetNameWithNoTooltip]" }
 						blockoverride "gc_banner_tooltip" {
 							tooltipwidget = {
@@ -1973,7 +1973,7 @@ situation_panel = {
 	widget = {
 		allow_outside = yes
 		parentanchor = top|hcenter
-		visible = "[Not(Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self)))]"
+		visible = "[Not(Country.HasVariable('gc_christian_branch'))]"
 		
 		icon = {
 			parentanchor = right
@@ -1991,7 +1991,7 @@ situation_panel = {
 	widget = {
 		allow_outside = yes
 		parentanchor = top|hcenter
-		visible = "[Or(ObjectsEqual(Country.Self, GetCountry('SPA').Self), ObjectsEqual(Country.Self, GetCountry('CAS').Self))]"
+		visible = "[Country.HasVariable('gc_christian_branch')]"
 
 		icon = {
 			parentanchor = right

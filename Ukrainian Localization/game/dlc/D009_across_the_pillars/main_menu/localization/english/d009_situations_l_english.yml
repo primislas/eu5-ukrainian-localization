@@ -260,6 +260,7 @@
  mor_cultivate_andalusi_influence_action_progress_wordier: "#explanation_link $MODIFIER_TYPE_NAME_monthly_influence_over_granada$#!: $mor_cultivate_andalusi_influence_action_progress$"
  mor_cultivate_andalusi_influence_action_progress_long_wordier: "@diplomacy! $mor_cultivate_andalusi_influence_action_progress$"
  mor_cultivate_andalusi_influence_action_progress_tooltip: "$MODIFIER_TYPE_DESC_monthly_influence_over_granada$"
+ mor_cultivate_andalusi_influence_no_iberian_foothold_tt: "With no land of our own or of our [subjects|e] in [ShowRegionName('iberia_region')], we must hold more than #Y 45%#! of the combined strength of ourselves and [GetCountry('CAS').GetName]"
  cas_pressure_andalusi_court: "Pressure the $andalusi$ Court"
  cas_pressure_andalusi_court_desc: "We bring our weight to bear on the [GetCountry('GRA').GetAdjective] [GetCountry('GRA').GetGovernment.GetCourtTitle] through every channel available, from the parias agreement to the threat of cabalgada raids on the frontier. Each month our hold on the [GetCountry('GRA').GetFlavorRank] grows tighter and the [GetCountry('MOR').GetAdjective] influence dims a little further."
  cas_pressure_andalusi_court_action: "Pressure the $andalusi$ Court"

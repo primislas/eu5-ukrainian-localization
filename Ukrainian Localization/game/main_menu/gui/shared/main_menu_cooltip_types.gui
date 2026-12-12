@@ -1422,7 +1422,7 @@ types ContextualTooltipTypes
 		}
 
 		blockoverride "action_left_text" {
-			text = "[UIAction.GetLeftClickName][UIAction.GetLeftClickAndConfirmName]"
+			text = "[UIAction.GetLeftClickName][Select_CString(And(Not(StringIsEmpty(UIAction.GetLeftClickName)), Not(StringIsEmpty(UIAction.GetLeftClickAndConfirmName))), Localize('NEWLINE_BREAK'), '')][UIAction.GetLeftClickAndConfirmName]"
 		}
 
 		blockoverride "action_left_cost" {
@@ -1529,7 +1529,7 @@ types ContextualTooltipTypes
 		}
 
 		blockoverride "action_right_text" {
-			text = "[UIAction.GetRightClickName][UIAction.GetRightClickAndConfirmName]"
+			text = "[UIAction.GetRightClickName][Select_CString(And(Not(StringIsEmpty(UIAction.GetRightClickName)), Not(StringIsEmpty(UIAction.GetRightClickAndConfirmName))), Localize('NEWLINE_BREAK'), '')][UIAction.GetRightClickAndConfirmName]"
 		}
 
 		blockoverride "action_right_cost" {

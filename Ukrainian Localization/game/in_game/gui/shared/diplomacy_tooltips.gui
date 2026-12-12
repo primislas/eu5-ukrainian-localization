@@ -1115,6 +1115,33 @@ template CountryIsThreat_tooltip {
 	}
 }
 
+template CountryIsHumanThreat_tooltip {
+	ContextualTooltipType = {
+		blockoverride "title_icon" {
+			icon = {
+				using = tooltip_title_icon_size
+				texture = "gfx/interface/icons/diplomatic_status/threat.dds"
+			}
+		}
+
+		blockoverride "title_text" {
+			text = "THREAT_HUMAN_COUNTRY_TITLE"
+		}
+
+		blockoverride "concept_link" {
+			text = [threat|E]
+		}
+
+		blockoverride "tooltip_content" {
+			TooltipTextBlock = {
+				blockoverride "text" {
+					text = "THREAT_HUMAN_COUNTRY_DESC"
+				}
+			}
+		}
+	}
+}
+
 template CountryIsNoThreat_tooltip {
 	ContextualTooltipType = {
 		blockoverride "title_icon" {

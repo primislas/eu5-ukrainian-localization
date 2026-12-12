@@ -241,3 +241,4 @@
  AUTO_MODIFIER_DESC_heretic_ruler_penalty: "Наш [Concept('ruler', 'правитель')|e] исповедует еретическую веру и подрывает авторитет государственной религии."
  AUTO_MODIFIER_NAME_heathen_ruler_penalty: "Правитель-язычник"
  AUTO_MODIFIER_DESC_heathen_ruler_penalty: "Наш [Concept('ruler', 'правитель')|e] исповедует язычество и подрывает авторитет государственной религии."
+ AUTO_MODIFIER_NAME_cas_royal_mint_of_segovia_modifier: "Королевский монетный двор Сеговии"
