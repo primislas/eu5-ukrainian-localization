@@ -809,7 +809,7 @@ IMPORTANT! When presented with several alternative translation options, choose t
     ** социальная система -> суспільний устрій
     ** in some rare cases when "social" is used in the meaning of taking care of the needy and the poor, translate it as "благодійний"
 
-    * район -> avoid this word as much as possible, depending on context apply the following translations: "місцевість" (specifically ALWAYS when dealing with a game Concept of "location"), землі, терени (esp. when large spaces are stressed), володіння (when ownership or belonging is stressed), округи, області, регіони
+    * location, район -> avoid "район" as much as possible, depending on context apply the following translations: "місцевість" (specifically ALWAYS when dealing with a game Concept of "location"), землі, терени (esp. when large spaces are stressed), володіння (when ownership or belonging is stressed), округи, області, регіони
         ** use "квартал" for a city district in general, or "двір", "подвір’я" for district quarters with a distinct legal status, such as trade, ethnic or religious ethnic quarters, e.g. "гостиний двір", "купецьке подвір’я", "двір фанаріотів"
         ** внутренние районы, внутрішні райони -> глибина, терени, землі, край ("глибинні землі Балкан", "у глибині Балкан", "у балканській глибині", "на внутрішніх теренах Балкан", "у внутрішніх балканських землях", "у внутрішніх балканських краях")
         ** прилегающие районы -> поблизу, довкола, навколо, в околицях, на підступах
@@ -826,6 +826,7 @@ IMPORTANT! When presented with several alternative translation options, choose t
     * border, граница -> "кордон" generally and always when game mechanics is discussed, but in narrative texts can be varied with "межі", "рубежі" (especially for wild lawless or militarized regions with fluid or no fixed borders)
         ** "Прикордонний", "прикордоння" can in most cases be replaced with "порубіжний", "порубіжжя", with rare exceptions when established specific borders in modern sense or game mechanics are discussed ("прикордонний контроль", [в описі механіки] "усі прикордонні місцевості", "зафіксували кордон між князівствами", "прикордонники").
             *** Sometimes it is stylistically better to flip the order, e.g. "порубіжні гусари" -> "гусари порубіжжя"
+    * province definition, разграниченная провинция -> базова провінція, when described as a specific game concept, in many cases can be simplified as 'провінція', unless province definition mechanics are described
 
     * megalopolis, мегалополис -> мегаполіс
     * estuary, эстуарий -> гирло

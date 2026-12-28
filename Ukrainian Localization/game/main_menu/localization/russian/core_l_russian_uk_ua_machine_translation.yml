@@ -215,7 +215,7 @@
  SCOPE_DEBUG_WORK_OF_ART: "Витвір «$NAME$» ($ID$)"
  SCOPE_DEBUG_LOAN: "Позика «$NAME$» ($ID$)"
  SCOPE_DEBUG_BUILDING: "Споруда «$NAME$» ($ID$)"
- SCOPE_DEBUG_PROVINCE_DEFINITION: "Розділена провінція $NAME$ ($ID$)"
+ SCOPE_DEBUG_PROVINCE_DEFINITION: "Базова провінція $NAME$ ($ID$)"
  SCOPE_DEBUG_AREA: "Область $NAME$ ($ID$)"
  SCOPE_DEBUG_REGION: "Регіон $NAME$ ($ID$)"
  SCOPE_DEBUG_SUB_CONTINENT: "Макрорегіон $NAME$ ($ID$)"
