@@ -1,9 +1,9 @@
 ﻿l_russian:
  PERFORM_petition_for_the_bula_de_cruzada_ACTION_TITLE: "Отримано буллу про хрестовий похід"
- PERFORM_petition_for_the_bula_de_cruzada_ACTION_SETUP: "Коли іберійська корона отримує буллу про хрестовий похід, лишаючи собі [Concept('catholic', 'католицьку')|e] десятину."
+ PERFORM_petition_for_the_bula_de_cruzada_ACTION_SETUP: "Коли іберійська корона отримує Bula de Cruzada («Буллу хрестового походу»), залишаючи собі власну [ShowReligionAdjective('catholic')|l]у [Concept('tithe', 'десятину')|e]."
  PERFORM_petition_for_the_bula_de_cruzada_ACTION_HEADER: "$MESSENGER$"
  PERFORM_petition_for_the_bula_de_cruzada_ACTION_EFFECTS: "$EFFECT$"
- PERFORM_petition_for_the_bula_de_cruzada_ACTION_LOG: "[SCOPE.sCountry('actor').GetName] отрима[SCOPE.sCountry('actor').Custom('end_vlaloly')] буллу про хрестовий похід, що дозволило передати [Concept('catholic', 'католицьку')|e] десятину у розпорядження корони."
+ PERFORM_petition_for_the_bula_de_cruzada_ACTION_LOG: "[SCOPE.sCountry('actor').GetName] отрима[SCOPE.sCountry('actor').Custom('end_vlaloly')] Bula de Cruzada («Буллу хрестового походу»), спрямувавши свою [ShowReligionAdjective('catholic')|l]у [Concept('tithe', 'десятину')|e] на користь корони."
  PERFORM_petition_for_the_bula_de_cruzada_ACTION_BTN1: "Гаразд"
  PERFORM_petition_for_the_bula_de_cruzada_ACTION_BTN2: "Гаразд"
  PERFORM_petition_for_the_bula_de_cruzada_ACTION_BTN3: "$common_string_go_to$"

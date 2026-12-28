@@ -28,7 +28,7 @@ _INSTRUCTION_ROLE_FILE = "role"
 _INSTRUCTION_ROLE_EN_UA_FILE = "role_en_ua"
 _UA_PATTERN: Pattern[str] = re.compile(r"[а-яєїґ«’]")
 
-_ENGLISH_TRANSLATION_IGNORED_KEYS = { "" }
+_ENGLISH_TRANSLATION_IGNORED_KEYS = {""}
 _ENGLISH_TRANSLATION_ACCEPTABLE_PHRASES = {
     "dlc", "steam", "steam workshop", "id",
     "megalopolis", "to do", "todo", "ó", "spqr", "s p q r", "yesman",
@@ -72,15 +72,15 @@ def select_english_translation_refinement(text: str) -> bool:
     normalized_text = re.sub(r'#[^#]+#[^!]+#!#!', '', normalized_text)
     normalized_text = re.sub(r'#[^#]+#!', '', normalized_text)
     normalized_text = re.sub(r'\$[^$]+\$', '', normalized_text)
-    normalized_text = re.sub(r'\[[^\]]+\]', '', normalized_text)
-    normalized_text = re.sub(r'\<[a-z0-0_]+\>', '', normalized_text)
+    normalized_text = re.sub(r'\[[^]]+]', '', normalized_text)
+    normalized_text = re.sub(r'<[a-z0-0_]+>', '', normalized_text)
     # identifiers with underscores
     normalized_text = re.sub(r'[a-z0-9]+_[a-z_0-9]+', '', normalized_text)
     # formatting prefixed with #
     normalized_text = re.sub(r'#[a-z0-9_]+', '', normalized_text)
     normalized_text = normalized_text.replace("é", "e")
     # normalized_text = re.sub(r'[^a-z\sа-яіїєґ]', '', normalized_text)
-    normalized_text = re.sub(r'[\.,:;?!=+\-−x÷*×%#0-9«»<> —–~•/\|\$\(\)]', ' ', normalized_text)
+    normalized_text = re.sub(r'[.,:;?!=+\-−x÷*×%#0-9«»<> —–~•/|$()]', ' ', normalized_text)
     normalized_text = re.sub(r'\s+', ' ', normalized_text)
     normalized_text = normalized_text.replace("tooltip_subheading", "")
     normalized_text = normalized_text.strip()
@@ -123,7 +123,8 @@ def select_english_translation_refinement(text: str) -> bool:
         return False
 
     if len(text) <= 5:
-        logger.debug(f"Skipping short loc, most likely noise, detected languages: {lang_codes}, text: {normalized_text}")
+        logger.debug(
+            f"Skipping short loc, most likely noise, detected languages: {lang_codes}, text: {normalized_text}")
         return False
 
     logger.debug(f"Discovered loc in need of translation, detected languages: {lang_codes}, text: {normalized_text}")
@@ -252,7 +253,9 @@ class RefinementManager:
                         logger.debug(f"Discovered loc key in need of translation: {k} = {v}")
                     matching_keys.append(k)
             if matching_keys:
-                loc_file = LocFile(file, matching_keys, content, self.language)
+                loc_file = LocFile(file, self.language)
+                loc_file.selected_keys = matching_keys
+                loc_file.content = content
                 matching_files.append(loc_file)
                 matching_keys_total += len(matching_keys)
             else:
@@ -317,7 +320,7 @@ class RefinementManager:
         loc_files = await translation_mgr.write_translated_keys(translation.translated_localizations)
         translated_files = [f for f in loc_files if translation_mgr.is_file_translated(f)]
         for file in translated_files:
-            self._refinement_tracker.mark_processed(file.file_path)
+            self._refinement_tracker.mark_processed(str(file.file_path))
 
         return translation
 
@@ -415,72 +418,59 @@ def reset_changed_loc_keys_to_english(remove_dangling_files: bool = False):
     prev_version_dir = Path(os.getenv("MIGRATION_REFERENCE_DIR", "")) / "Ukrainian Localization"
     updated_files = []
     all_updated_keys = []
-    for file_path in list_localization_files(Language.UK_UA_MACHINE_TRANSLATION):
-        ua_fname = os.path.basename(file_path)
-        loc_file = LocFile(file_path).load()
-        ua_loc = loc_file.get_localization()
 
-        en_loc_file_path = file_path.replace("/russian/", "/english/").replace(Language.UK_UA_MACHINE_TRANSLATION.file_suffix, Language.ENGLISH.file_suffix)
-        en_loc_file = LocFile(en_loc_file_path)
-        ru_loc_file_path = file_path.replace(Language.UK_UA_MACHINE_TRANSLATION.file_suffix, Language.RUSSIAN.file_suffix)
-        ru_loc_file_exists = os.path.exists(ru_loc_file_path)
-        if not os.path.exists(en_loc_file.file_path):
-            logger.warning(f"English localization not found for {os.path.basename(file_path)}")
-            if not remove_dangling_files:
+    for file_path in list_localization_files(Language.ENGLISH):
+        en_loc = LocFile(file_path).load()
+        ua_loc = en_loc.get_diff_lang_file(Language.UK_UA_MACHINE_TRANSLATION)
+
+        if not ua_loc.exists():
+            if en_loc.is_empty():
+                # empty English file, ignoring
                 continue
 
-            if not ua_fname.startswith("EU5_customizable_localization") or ua_fname.startswith("customizable_localization_"):
-                os.remove(file_path)
-                logger.warning(f"Removed dangling file: {ua_fname}")
-                if ru_loc_file_exists:
-                    os.remove(ru_loc_file_path)
-                    logger.warning(f"Removed dangling file: {os.path.basename(ru_loc_file_path)}")
+            # UA equivalent file does not exist, creating
+            ua_loc.copy_localization_from(en_loc)
+            ua_loc.save()
+            logger.warning(f"UA file did not exist, created: {ua_loc.name()}")
             continue
 
-        prev_version_en_loc_file_path = prev_version_dir / Path(en_loc_file.file_path).relative_to(translation_dir)
-        prev_version_en_loc_file = LocFile(prev_version_en_loc_file_path).load()
+        prev_en_loc = en_loc.relative_to(translation_dir, prev_version_dir)
+        if not prev_en_loc.exists():
+            # New file, creating
+            ua_loc.copy_localization_from(en_loc)
+            ua_loc.save()
+            continue
 
-        ru_loc = {}
-        prev_ru_loc = {}
-        if ru_loc_file_exists:
-            ru_loc_file = LocFile(ru_loc_file_path).load()
-            ru_loc = ru_loc_file.get_localization()
-            prev_version_ru_loc_file_path = prev_version_dir / Path(ru_loc_file_path).relative_to(translation_dir)
-            prev_version_ru_loc_file = LocFile(prev_version_ru_loc_file_path).load()
-            prev_ru_loc = prev_version_ru_loc_file.get_localization()
-
+        ru_loc = en_loc.get_diff_lang_file(Language.RUSSIAN)
+        prev_ru_loc = ru_loc.relative_to(translation_dir, prev_version_dir)
         updated_keys = set()
-        rebased_loc = {}
-        prev_loc = prev_version_en_loc_file.get_localization()
-        en_loc_file = en_loc_file.load()
-        for en_loc_key, en_val in en_loc_file.get_localization().items():
-            if en_loc_key not in prev_loc or en_loc_key not in ua_loc:
-                rebased_loc[en_loc_key] = en_val
-                updated_keys.add(en_loc_key)
-                all_updated_keys.append(en_loc_key)
-            elif en_val != prev_loc[en_loc_key]:
-                rebased_loc[en_loc_key] = en_val
-                updated_keys.add(en_loc_key)
-                all_updated_keys.append(en_loc_key)
-            elif ru_loc_file_exists:
-                if en_loc_key in ru_loc and en_loc_key in prev_ru_loc and ru_loc[en_loc_key] != prev_ru_loc[en_loc_key]:
-                    rebased_loc[en_loc_key] = en_val
-                    updated_keys.add(en_loc_key)
-                    all_updated_keys.append(en_loc_key)
+        ua_loc_dict = {}
+        for loc_key, en_val in en_loc.get_localization().items():
+            def set_en_val():
+                updated_keys.add(loc_key)
+                ua_loc_dict[loc_key] = en_val
+
+            prev_en_val = prev_en_loc.get_loc_value(loc_key)
+            if prev_en_val != en_val:
+                set_en_val()
+            elif ua_val := ua_loc.get_loc_value(loc_key):
+                # Since our original translation source was ruzzian, we're checking
+                # if ruzzian source changed, and if so - retranslate it from English
+                if ru_loc.exists() and prev_ru_loc.exists() and ru_loc.get_loc_value(
+                        loc_key) != prev_ru_loc.get_loc_value(loc_key) and ua_val != en_val:
+                    set_en_val()
                 else:
-                    rebased_loc[en_loc_key] = ua_loc[en_loc_key]
+                    ua_loc_dict[loc_key] = ua_val
             else:
-                rebased_loc[en_loc_key] = ua_loc[en_loc_key]
+                set_en_val()
 
         if updated_keys:
-            loc_file.set_localization(rebased_loc)
-            loc_file.save()
-            fname = Path(file_path).name
-            logger.debug(f"Updated {len(updated_keys)} in {fname}")
+            ua_loc.set_localization(ua_loc_dict)
+            ua_loc.save()
+            logger.debug(f"Updated {len(updated_keys)} in {ua_loc.name()}")
             updated_files.append(file_path)
 
-    logger.info(f"Detected changes in {len(all_updated_keys)} across {len(updated_files)} files")
-
+    logger.info(f"Detected changes in {len(all_updated_keys)} keys across {len(updated_files)} files")
 
 
 def translate_english_diff():

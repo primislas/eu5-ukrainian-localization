@@ -5,5 +5,5 @@
  spa_establish_the_council_of_castile_decision.a: "Нехай [ROOT.GetCountry.Custom('rank_ua_INST')|l] керує рада."
  spa_establish_the_council_of_castile_decision.a.entry: "Країною керуватиме рада."
  establish_the_council_of_castile_tt: "Заснуємо [ShowBureaucracyTypeName('spa_council_of_castile_bureaucracy')]"
- established_the_council_of_castile_tt: "Ми заснували [ShowBureaucracyTypeName('spa_council_of_castile_bureaucracy')] рішенням $spa_establish_the_council_of_castile_decision.title$."
+ established_the_council_of_castile_tt: "Засновано установу [ShowBureaucracyTypeName('spa_council_of_castile_bureaucracy')] за рішенням «$spa_establish_the_council_of_castile_decision.title$»."
  spa_establish_the_council_of_castile_decision.historical_info: "Кастильська рада була створена наприкінці XV століття католицькими монархами Фердинандом II та Ізабеллою I. Спершу вона виконувала роль дорадчого органу, але згодом перетворилася на головний засіб врядування королівством. Створення ради дало змогу не лише послабити вплив знаті та місцевих правителів, а й передати врядування країною до рук досвідчених правників та урядовців, готових служити в інтересах держави."

@@ -23,7 +23,7 @@
  war_of_the_aragonese_union_disaster.4.b: "Викинемо його звідси. Говоритиме наша зброя."
  war_of_the_aragonese_union_disaster.4.b.tt: "Невдоволення посилюється"
  war_of_the_aragonese_union_disaster.5.title: "Унія розширюється"
- war_of_the_aragonese_union_disaster.5.desc: "#italic Арагонська унія#! простягає свої щупальця все далі, покриваючи ними #TOOLTIP:AREA,aragon,X #L Арагон#!#! та #TOOLTIP:AREA,valencia_area,X #L Валенсію#!#!. Звинувачення, якими розкидаються заколотники, знаходять відгук у багатьох містах, де ще пам'ятають старі образи, і всі перенесені колись образи з боку [GetCountry('ARA').Custom('rank_ua_GEN')|l] витягуються на світ."
+ war_of_the_aragonese_union_disaster.5.desc: "#italic Арагонська унія#! продовжує запускати свої щупальця в землі #TOOLTIP:AREA,aragon_area,X #L Арагону#!#! та #TOOLTIP:AREA,valencia_area,X #L Валенсії#!#!, оскільки звинувачення уніоністів сягають глибоко в минуле кожного міста й містечка, витягуючи на світло старі кривди та заздрощі до [GetCountry('ARA').Custom('rank_ua_GEN')|l]."
  war_of_the_aragonese_union_disaster.5.a: "Відправимо посла: ми готові на перемови з їхніми керівниками."
  war_of_the_aragonese_union_disaster.5.b: "У нас є важливіші турботи."
  war_of_the_aragonese_union_disaster.6.title: "Лігво лева"

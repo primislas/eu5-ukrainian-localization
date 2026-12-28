@@ -20,8 +20,10 @@ class Language(StrEnum):
         member._value_ = value
         if value == "russian_uk_ua_machine_translation":
             member.lang_key = "l_russian"
+            member.lang_dir = "/russian"
         else:
             member.lang_key = f"l_{value}"
+            member.lang_dir = "/" + str(value)
         member.file_suffix = f"l_{value}"
         return member
 
@@ -34,27 +36,39 @@ class SystemInstruction(StrEnum):
 @dataclass
 class LocFile:
     """Encompasses a file path and keys that need to be processed."""
-    file_path: str | Path
-    selected_keys: list[str] = field(default_factory=list)
-    content: dict[str, dict[str, str]] = field(default_factory=dict)
+    file_path: Path
     language: Language = Language.ENGLISH
+    content: dict[str, dict[str, str]] = field(default_factory=dict)
+    selected_keys: list[str] = field(default_factory=list)
     processed_keys: list[str] = field(default_factory=list)
 
+    def __init__(self, file_path: Path | str, language: Language = Language.ENGLISH):
+        self.file_path = Path(file_path)
+        self.language = language
+        self.content = {}
+        self.selected_keys = []
+        self.processed_keys = []
+        self._is_loaded = False
+
     def load(self) -> "LocFile":
-        if not self.content:
+        if not self._is_loaded and not self.content:
             self.content = load_eu5_yaml(self.file_path) or {}
             lang = Path(self.file_path).name.split("_l_")[-1].split(".")[0]
             self.language = Language(lang)
+            self._is_loaded = True
         return self
 
     def save(self):
         write_eu5_localization_yaml(self.content, self.file_path)
 
     def name(self) -> str:
-        return Path(self.file_path).name
+        return str(self.file_path.name)
 
     def contains(self, key: str) -> bool:
-        return key in self.selected_keys
+        return key in self.get_localization()
+
+    def is_empty(self) -> bool:
+        return len(self.get_localization()) == 0
 
     def select_values(self) -> dict[str, str]:
         localization = self.get_localization()
@@ -67,13 +81,19 @@ class LocFile:
             return self.language.lang_key
 
     def get_localization(self) -> dict[str, str]:
+        self.load()
         return self.content.get(self._get_lang_key()) or {}
 
     def set_localization(self, localization: dict[str, str]):
         self.content[self._get_lang_key()] = localization
+        self._is_loaded = True
 
-    def get_localization_value(self, loc_key: str) -> str | None:
-        return self.get_localization().get(loc_key)
+    def copy_localization_from(self, loc_file: "LocFile") -> "LocFile":
+        self.set_localization(dict(loc_file.get_localization()))
+        return self
+
+    def get_loc_value(self, loc_key: str, default: str | None = None) -> str | None:
+        return self.get_localization().get(loc_key, default)
 
     def set_localization_value(self, loc_key: str, loc_value: str):
         localization = self.get_localization()
@@ -81,6 +101,18 @@ class LocFile:
         self.set_localization(localization)
         if loc_key not in self.processed_keys:
             self.processed_keys.append(loc_key)
+
+    def get_diff_lang_file(self, language: Language) -> "LocFile":
+        file_path_str = str(self.file_path).replace(self.language.lang_dir, language.lang_dir).replace(
+            self.language.file_suffix, language.file_suffix)
+        return LocFile(file_path_str, language)
+
+    def exists(self) -> bool:
+        return self.file_path.exists()
+
+    def relative_to(self, source_dir: Path, target_dir: Path) -> "LocFile":
+        target_loc_path = target_dir / self.file_path.relative_to(source_dir)
+        return LocFile(target_loc_path)
 
     def __hash__(self) -> int:
         return hash(self.file_path)
@@ -158,7 +190,7 @@ class TranslationLocKeyFileManager:
         for loc_file in loc_files:
             file_name = Path(loc_file.file_path).name
             logger.info(f"Translated {len(loc_file.processed_keys)}/{len(loc_file.selected_keys)} keys in {file_name}")
-            await write_eu5_localization_yaml_async(loc_file.content, loc_file.file_path)
+            await write_eu5_localization_yaml_async(loc_file.content, str(loc_file.file_path))
         return loc_files
 
     def is_file_translated(self, loc_file: LocFile) -> bool:
@@ -216,7 +248,8 @@ def is_valid_json_object(value: str) -> bool:
     return isinstance(parsed, dict)
 
 
-def file_is_untranslated(input_file_path, output_file_path, language: Language | str | None = None, language_key: str | None = None) -> bool:
+def file_is_untranslated(input_file_path, output_file_path, language: Language | str | None = None,
+                         language_key: str | None = None) -> bool:
     """
     Check if a localization file contains untranslated keys.
     """
@@ -236,11 +269,13 @@ def file_is_untranslated(input_file_path, output_file_path, language: Language |
     return False
 
 
-def file_is_translated(input_file_path, output_file_path, language: Language | str | None = None, language_key: str | None = None) -> bool:
+def file_is_translated(input_file_path, output_file_path, language: Language | str | None = None,
+                       language_key: str | None = None) -> bool:
     return not file_is_untranslated(input_file_path, output_file_path, language, language_key)
 
 
-async def get_untranslated_keys(file_path, language: Language | str | None = None, language_key: str | None = None) -> dict[str, str]:
+async def get_untranslated_keys(file_path, language: Language | str | None = None, language_key: str | None = None) -> \
+dict[str, str]:
     """
     Check if a localization file contains untranslated keys.
     """

@@ -1273,6 +1273,7 @@ Diplomatic glossary:
         ** the text clearly mentions "artillery" in a name (such as a historical institution name, academic work, building, etc.)
         ** the text clearly refers to lategame modernized militaries and talks of military in academic organized fashion
 
+    * fort, крепость -> ALWAYS when a game concept should be translated as 'фортеця'; in narrative texts depending on context could also be укріплення, оплот, твердиня, форт (when talking about small-scale colonist fortifications)
     * garrison, гарнизон -> залога
         ** гарнизонный -> залоговий
         ** to garrison, вводить гарнизони -> ставити залогу, вводити залогу
@@ -1290,6 +1291,7 @@ Diplomatic glossary:
         ** судоплавание -> мореплавство; but if and only if the text clearly talks about river sailing, "судноплавство" should be used
         ** судоходный шлюз -> гребля зі шлюзом
     * naval range, мореходная дистанция -> морехідна досяжність
+    * maritime presence, морское присутствие -> морська присутність
     * colonial range, колонизационная дистанция -> колонізаційна досяжність
     * transport capacity, предел транспортировки -> військовий підйом
     * hulk -> хольк
@@ -1922,6 +1924,7 @@ Pick the best fit based on context, and modern Ukrainian stylistic guidelines.
     ** не секрет, не является секретом - не є таємницею
     ** посвящать в, делиться секретом, по секрету - утаємничувати (кого-що в), таємно; however, be mindful of translations such as "утаємничувати в таємниці", "ділитися таємницями таємно" - use "приховано (ділитися, повідомляти)", "таємницю ... тримали під сімома печатями, замками" instead of "таємно, утаємничувати" to avoid tautology
     ** королевский секрет - королівський секрет (established name of the French secret service)
+    * сортировать, to sort - впорядкувати, впорядковувати, впорядкований
     * социальный - суспільний
     * спонсор - покровитель, благодійник (especially for arts, architecture, helping the needy), коштодавець (for dry primarily financial relations, e.g. "ми стали коштодавцями піднесення власного суперника"), опікун (when talking of relations of continuous investment in internal affairs, buildings, education, crafts etc.)
         ** спонсировать - взяти на власний кошт

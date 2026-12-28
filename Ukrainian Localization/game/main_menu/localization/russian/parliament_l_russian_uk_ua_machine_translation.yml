@@ -828,7 +828,7 @@
  STATIC_MODIFIER_NAME_parl_commodity_exchange_mod: "Товарна біржа"
  STATIC_MODIFIER_NAME_parl_maritime_trade_mod: "Заохочення морської торгівлі"
  STATIC_MODIFIER_NAME_parl_trading_companies_mod: "Ліцензування торгових компаній"
- STATIC_MODIFIER_NAME_parl_customs_houses_mod: "Митниці"
+ STATIC_MODIFIER_NAME_parl_customs_houses_mod: "Стягнення привізного мита"
  STATIC_MODIFIER_NAME_parl_artisan_guilds_mod: "Ремісничі цехи"
  STATIC_MODIFIER_NAME_parl_trade_insurance_mod: "Страхування для купців"
  STATIC_MODIFIER_NAME_parl_postal_relay_mod: "Мережа поштових станцій"

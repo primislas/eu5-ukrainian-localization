@@ -22,7 +22,7 @@
  of_noble_bearing_desc: "Наша знать в усьому перевершує правителів будь-яких інших країн. Нехай весь світ знає про їхнє найвище походження!"
  national_assemblies: "Національні збори"
  national_assemblies_desc: "У кожному зібранні беруть участь представники суб'єктів усієї нашої країни. Залежно від форми правління воно може мати всю повноту влади або діяти лише як законодавчий орган."
- prussian_monarchy: "[GetCountry('PRU').GetAdjectiveWithNoTooltip]а монархія"
+ prussian_monarchy: "Пруська монархія"
  prussian_monarchy_desc: "Це устрій монархії, за якого найбільша увага приділяється справності врядування, особливо у військових питаннях, коли виникає така необхідність."
  unlock_militarize_country_cabinet_action_tt: "Відкриває [Concept('cabinet_action', 'доручення')|e] «[ShowCabinetActionName('militarize_country')]»"
  the_court_of_wards_and_liveries: "Палата земських повинностей"
